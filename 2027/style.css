@@ -510,12 +510,20 @@ body.is-gazing .stage {
   }
 
   .vessel {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     text-align: center;
     border-radius: 26px;
     padding: 1.5rem 1.25rem 1.4rem;
     gap: 1.1rem;
+  }
+
+  .content {
+    width: 100%;
+  }
+
+  .bio .phrase {
+    white-space: normal;
   }
 
   .title-row {
