@@ -38,9 +38,9 @@
   --p-lavender: #DFDEF2;
   --p-petal: #F3DCE4;
 
-  --glass: rgba(248, 252, 251, 0.56);
-  --glass-edge: rgba(255, 255, 255, 0.72);
-  --glass-shadow: rgba(20, 74, 86, 0.2);
+  --glass: rgba(242, 251, 250, 0.46);
+  --glass-edge: rgba(255, 255, 255, 0.74);
+  --glass-shadow: rgba(16, 68, 80, 0.2);
 
   --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
@@ -159,20 +159,20 @@ body.is-gazing .stage {
 
 .vessel {
   position: relative;
-  width: min(100%, 760px);
+  width: min(100%, 820px);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: clamp(1.25rem, 3vw, 2.2rem);
-  padding: clamp(1.15rem, 2.5vw, 1.7rem) clamp(1.35rem, 3vw, 2.1rem);
+  gap: clamp(1.25rem, 2.8vw, 2rem);
+  padding: clamp(1.15rem, 2.4vw, 1.55rem) clamp(1.35rem, 2.8vw, 2rem);
   border-radius: 30px;
   background: var(--glass);
-  backdrop-filter: blur(22px) saturate(1.25);
-  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  backdrop-filter: blur(20px) saturate(1.28);
+  -webkit-backdrop-filter: blur(20px) saturate(1.28);
   border: 1px solid var(--glass-edge);
   box-shadow:
     0 24px 64px var(--glass-shadow),
-    0 2px 12px rgba(255, 255, 255, 0.45) inset,
+    0 2px 14px rgba(255, 255, 255, 0.45) inset,
     0 -1px 0 rgba(84, 142, 156, 0.14) inset;
   animation: surfaceIn 1.05s cubic-bezier(.18, .86, .26, 1) .12s backwards;
 }
@@ -342,13 +342,17 @@ body.is-gazing .stage {
   margin: 0 .28rem;
 }
 
+.bio .phrase {
+  white-space: nowrap;
+}
+
 /* --- Sun-Washed Pastel Sea-Glass Pebbles --------------------------- */
 
 .links {
   margin-top: .35rem;
   display: flex;
   flex-wrap: wrap;
-  gap: .42rem;
+  gap: .38rem;
 }
 
 .pebble {
@@ -356,7 +360,7 @@ body.is-gazing .stage {
   display: inline-flex;
   align-items: center;
   gap: .32rem;
-  padding: .42rem .78rem;
+  padding: .42rem .72rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--tint) 76%, rgba(255, 255, 255, 0.7));
   border: 1px solid rgba(255, 255, 255, 0.82);
@@ -486,24 +490,23 @@ body.is-gazing .stage {
     transform: none;
   }
 
-  /* Show the entire 16:9 Art Nouveau water canopy uncut across the top,
-     melting seamlessly into the calm sunlit Aqua Splash depths below. */
+  /* Show the entire 16:9 Art Nouveau water canopy uncut from edge to edge
+     across the top, melting seamlessly into the sunlit Aqua Splash depths below. */
   .world-art {
     width: 100%;
     height: auto;
-    min-height: 46svh;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center top;
-    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
     animation: none;
   }
 
   .stage {
     padding: 1.15rem;
-    padding-top: min(44vw, 240px);
+    padding-top: min(54vw, 240px);
     padding-bottom: 3.5rem;
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .vessel {
