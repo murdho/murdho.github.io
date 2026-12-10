@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="pool">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="Murdho Savila — 2027 PANTONE 14-4812 Aqua Splash edition. Ruby on Rails. Hotwire. PostgreSQL. Software engineer in Helsinki, Finland."/>
+  <meta name="theme-color" content="#85CED1"/>
+  <title>murdho.com · 2027 Aqua Splash</title>
+
+  <meta property="og:type" content="profile"/>
+  <meta property="og:title" content="murdho.com · 2027 Aqua Splash"/>
+  <meta property="og:description" content="Ruby on Rails. Hotwire. PostgreSQL. Software engineer in Helsinki, Finland. Previewing the 2027 PANTONE 14-4812 Aqua Splash edition."/>
+  <meta property="og:url" content="https://murdho.com/2027/"/>
+  <meta property="og:image" content="https://murdho.com/2027/murdho-2027.jpg"/>
+  <meta property="og:image:width" content="800"/>
+  <meta property="og:image:height" content="800"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:site" content="@_murdho_"/>
+
+  <link href="/static/favicon-32x32.png?v=202608251956" rel="icon" sizes="32x32" type="image/png"/>
+  <link href="/static/favicon-16x16.png?v=202608251956" rel="icon" sizes="16x16" type="image/png"/>
+  <link href="/static/apple-touch-icon.png?v=202608251956" rel="apple-touch-icon" sizes="180x180"/>
+  <link rel="preload" as="image" href="/2027/murdho-2027.jpg" type="image/jpeg"/>
+  <link href="/2027/style.css?v=202612102005" rel="stylesheet"/>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://murdho.com/#person",
+        "name": "Murdho Savila",
+        "givenName": "Murdho",
+        "familyName": "Savila",
+        "url": "https://murdho.com/",
+        "image": "https://murdho.com/2027/murdho-2027.jpg",
+        "description": "Software engineer in Helsinki, Finland. Ruby on Rails, Hotwire, PostgreSQL.",
+        "jobTitle": "Software Engineer",
+        "email": "mailto:murdho@murdho.com",
+        "worksFor": {
+          "@type": "Organization",
+          "@id": "https://good2know.co/#organization",
+          "name": "Good2Know",
+          "url": "https://good2know.co"
+        },
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Helsinki, Finland",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Helsinki",
+            "addressCountry": "FI"
+          }
+        },
+        "birthPlace": {
+          "@type": "Place",
+          "name": "Tallinn, Estonia",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Tallinn",
+            "addressCountry": "EE"
+          }
+        },
+        "knowsAbout": [
+          "Ruby on Rails",
+          "Ruby",
+          "Hotwire",
+          "PostgreSQL",
+          "Web development"
+        ],
+        "sameAs": [
+          "https://github.com/murdho",
+          "https://www.linkedin.com/in/murdho",
+          "https://instagram.com/_murdho_",
+          "https://x.com/_murdho_",
+          "https://wa.me/murdho"
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<canvas id="caustics" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="shell">
+
+  <header class="masthead">
+    <div class="edition">
+      <span class="swatch-dot" aria-hidden="true"></span>
+      <span>PANTONE 14-4812 TCX · Aqua Splash · 2027 Preview</span>
+    </div>
+    <div class="telemetry">
+      <span>HEL <time id="hel-clock">--:--:--</time></span>
+      <span class="sep" aria-hidden="true">/</span>
+      <span>60.17°N 24.94°E</span>
+      <span class="sep" aria-hidden="true">/</span>
+      <a class="classic-link" href="/">← classic</a>
+    </div>
+  </header>
+
+  <main class="stage">
+
+    <section class="hero">
+      <p class="eyebrow">
+        <svg class="eyebrow-wave" viewBox="0 0 24 12" aria-hidden="true">
+          <path d="M1 8 Q6 2 12 6 T23 4"/>
+        </svg>
+        yo, i am
+      </p>
+
+      <h1 class="name" aria-label="Murdho Savila">
+        <span class="name-line given" data-letters="Murdho">Murdho</span>
+        <span class="name-line family" data-letters="Savila">Savila</span>
+      </h1>
+
+      <div class="wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1200 14" preserveAspectRatio="none">
+          <path d="M0 7 Q25 1 50 7 T100 7 T150 7 T200 7 T250 7 T300 7 T350 7 T400 7 T450 7 T500 7 T550 7 T600 7 T650 7 T700 7 T750 7 T800 7 T850 7 T900 7 T950 7 T1000 7 T1050 7 T1100 7 T1150 7 T1200 7"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="card-col" aria-label="Pantone 14-4812 Aqua Splash portrait specimen">
+      <div class="pantone-scene">
+        <div class="pantone-card" id="pantone-card" role="button" tabindex="0"
+             aria-pressed="false" aria-label="Flip Pantone 14-4812 Aqua Splash portrait card to inspect palette swatches">
+
+          <!-- Front: Portrait Specimen -->
+          <div class="card-face card-front">
+            <div class="card-sheen" aria-hidden="true"></div>
+            <div class="portrait-frame">
+              <img src="/2027/murdho-2027.jpg"
+                   alt="2027 Aqua Splash illustrated portrait of Murdho Savila drinking from a Ruby on Rails mug"
+                   width="800" height="800" fetchpriority="high"/>
+              <div class="portrait-glaze" aria-hidden="true"></div>
+              <span class="glint" aria-hidden="true"></span>
+            </div>
+
+            <div class="chip-meta">
+              <div>
+                <div class="chip-brand">PANTONE<sup>®</sup></div>
+                <div class="chip-code">14-4812 TCX · #85CED1</div>
+                <div class="chip-name">Aqua Splash · Murdho</div>
+              </div>
+              <span class="flip-pill" aria-hidden="true">↻ swatches</span>
+            </div>
+          </div>
+
+          <!-- Back: Official 8-Swatch Recipe -->
+          <div class="card-face card-back">
+            <div>
+              <div class="back-head">
+                <span class="back-title" id="back-title">Pool Party</span>
+                <span class="back-sub">COTY 2027</span>
+              </div>
+              <p class="back-desc" id="back-desc">
+                Buoyant water play in vibrant jelly-bean brights built around Aqua Splash.
+              </p>
+            </div>
+
+            <div class="swatch-grid" id="swatch-grid"></div>
+
+            <div class="back-foot">
+              <span>click any swatch to copy hex</span>
+              <span>↻ flip back</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <p class="card-hint">click water to splash · click card to flip · keys 1–6</p>
+    </section>
+
+    <section class="specs" aria-label="About Murdho Savila">
+      <dl class="rows">
+
+        <div class="row" style="--row-dot: var(--c2)">
+          <dt>about</dt>
+          <dd>
+            <span class="tag t2">pretty weird fella</span>
+            <span class="tag t4 is-meow" id="meow-tag" role="button" tabindex="0">meow</span>
+          </dd>
+        </div>
+
+        <div class="row" style="--row-dot: var(--c7)">
+          <dt>living in</dt>
+          <dd>
+            <a class="tag t1" href="https://maps.app.goo.gl/yWqGmNe7hLuCdaMM9" target="_blank" rel="noopener">helsinki</a>
+            <a class="tag t7" href="https://maps.app.goo.gl/aT9EsgGa4BCErzeh7" target="_blank" rel="noopener">finland</a>
+          </dd>
+        </div>
+
+        <div class="row" style="--row-dot: var(--c3)">
+          <dt>first appeared in</dt>
+          <dd>
+            <a class="tag t3" href="https://maps.app.goo.gl/3Lsj6xPLmbdJkhek9" target="_blank" rel="noopener">tallinn</a>
+            <a class="tag t5" href="https://maps.app.goo.gl/wR3WWCrUBNxgQvaL9" target="_blank" rel="noopener">estonia</a>
+          </dd>
+        </div>
+
+        <div class="row" style="--row-dot: var(--c2)">
+          <dt>favorite tools</dt>
+          <dd>
+            <a class="tag t2" href="https://rubyonrails.org/" target="_blank" rel="noopener">ruby on rails</a>
+            <a class="tag t3" href="https://hotwired.dev/" target="_blank" rel="noopener">hotwire</a>
+            <a class="tag t7" href="https://www.postgresql.org/" target="_blank" rel="noopener">postgresql</a>
+          </dd>
+        </div>
+
+        <div class="row" style="--row-dot: var(--c6)">
+          <dt>links</dt>
+          <dd>
+            <a class="tag t8" href="https://github.com/murdho" target="_blank" rel="noopener">github</a>
+            <a class="tag t7" href="https://www.linkedin.com/in/murdho" target="_blank" rel="noopener">linkedin</a>
+            <a class="tag t6" href="https://x.com/_murdho_" target="_blank" rel="noopener">x</a>
+            <a class="tag t5" href="https://instagram.com/_murdho_" target="_blank" rel="noopener">instagram</a>
+          </dd>
+        </div>
+
+        <div class="row" style="--row-dot: var(--c8)">
+          <dt>contact</dt>
+          <dd>
+            <button type="button" class="tag t1" data-copy-email>murdho</button>
+            <button type="button" class="tag t5" data-copy-email>@</button>
+            <button type="button" class="tag t3" data-copy-email>murdho.com</button>
+            <a class="tag t6" href="https://wa.me/murdho" target="_blank" rel="noopener">whatsapp</a>
+          </dd>
+        </div>
+
+      </dl>
+    </section>
+
+  </main>
+
+  <footer class="dock" aria-label="Pantone 2027 official colour palettes">
+    <div class="dock-label">
+      <span class="dock-kicker">Official Pantone 2027 Palettes</span>
+      <span class="dock-active" id="dock-active">01 · Pool Party</span>
+    </div>
+
+    <div class="palettes" id="palettes" role="group" aria-label="Switch Pantone 2027 palette">
+      <button type="button" class="pal-btn" data-set-palette="pool" aria-pressed="true">
+        <span class="pal-dots" aria-hidden="true">
+          <i style="background:#85CED1"></i><i style="background:#BC162C"></i><i style="background:#EEE236"></i>
+        </span>
+        <span class="pal-num">01</span> Pool Party
+      </button>
+      <button type="button" class="pal-btn" data-set-palette="space" aria-pressed="false">
+        <span class="pal-dots" aria-hidden="true">
+          <i style="background:#2A4D7D"></i><i style="background:#85CFD1"></i><i style="background:#C6184E"></i>
+        </span>
+        <span class="pal-num">02</span> A Place in Space
+      </button>
+      <button type="button" class="pal-btn" data-set-palette="surf" aria-pressed="false">
+        <span class="pal-dots" aria-hidden="true">
+          <i style="background:#E6DAC4"></i><i style="background:#84CED0"></i><i style="background:#5586A3"></i>
+        </span>
+        <span class="pal-num">03</span> Surf &amp; Turf
+      </button>
+      <button type="button" class="pal-btn" data-set-palette="birds" aria-pressed="false">
+        <span class="pal-dots" aria-hidden="true">
+          <i style="background:#0E343B"></i><i style="background:#84CED0"></i><i style="background:#BB9212"></i>
+        </span>
+        <span class="pal-num">04</span> Birds of a Feather
+      </button>
+      <button type="button" class="pal-btn" data-set-palette="destinations" aria-pressed="false">
+        <span class="pal-dots" aria-hidden="true">
+          <i style="background:#BA5B3F"></i><i style="background:#84CED0"></i><i style="background:#296C97"></i>
+        </span>
+        <span class="pal-num">05</span> Destinations
+      </button>
+      <button type="button" class="pal-btn" data-set-palette="medley" aria-pressed="false">
+        <span class="pal-dots" aria-hidden="true">
+          <i style="background:#84CED0"></i><i style="background:#D5D616"></i><i style="background:#F9A181"></i>
+        </span>
+        <span class="pal-num">06</span> Treasured Medley
+      </button>
+    </div>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FINE = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* --- Official Pantone 2027 Aqua Splash Palettes -------------------- */
+  var PALETTES = {
+    pool: {
+      num: '01',
+      name: 'Pool Party',
+      themeColor: '#85CED1',
+      caustic: [255, 255, 255],
+      desc: 'Buoyant water play in vibrant jelly-bean brights anchored by PANTONE 14-4812 Aqua Splash.',
+      swatches: [
+        { name: 'Aqua Splash',     code: '14-4812 TCX', hex: '#85CED1' },
+        { name: 'Summer Sun',      code: '12-0650 TCX', hex: '#EEE236' },
+        { name: 'Vibrant Orange',  code: '16-1364 TCX', hex: '#FE751F' },
+        { name: 'Racing Red',      code: '19-1763 TCX', hex: '#BC162C' },
+        { name: 'Fruit Dove',      code: '17-1926 TCX', hex: '#CF5D79' },
+        { name: 'Jasmine Green',   code: '15-0545 TCX', hex: '#7FC843' },
+        { name: 'Baja Blue',       code: '18-3946 TCX', hex: '#5F6CAF' },
+        { name: 'Sparkling Grape', code: '19-3336 TCX', hex: '#783477' }
+      ]
+    },
+    space: {
+      num: '02',
+      name: 'A Place in Space',
+      themeColor: '#081526',
+      caustic: [133, 207, 209],
+      desc: 'An aqueous shooting star slicing through blue moons, purplish craters, and cosmic shadows.',
+      swatches: [
+        { name: 'Aqua Splash',     code: '14-4812 TCX', hex: '#85CFD1' },
+        { name: 'Galaxy Blue',     code: '19-4055 TCX', hex: '#2A4D7D' },
+        { name: 'Cosmic Sky',      code: '15-3909 TCX', hex: '#AAAAC4' },
+        { name: 'Troposphere',     code: '17-3926 TCX', hex: '#74849A' },
+        { name: 'Moonscape',       code: '17-1708 TCX', hex: '#73606A' },
+        { name: 'Striking Purple', code: '18-3025 TCX', hex: '#934E87' },
+        { name: 'Moonlite Mauve',  code: '16-2614 TCX', hex: '#D28FB0' },
+        { name: 'Virtual Pink',    code: '18-1856 TCX', hex: '#C6184E' }
+      ]
+    },
+    surf: {
+      num: '03',
+      name: 'Surf & Turf',
+      themeColor: '#E6DAC4',
+      caustic: [132, 206, 208],
+      desc: 'Cool coastal surf spray and Niagara waters balanced against sunlit sand dunes.',
+      swatches: [
+        { name: 'Aqua Splash', code: '14-4812 TCX', hex: '#84CED0' },
+        { name: 'Foam Green',  code: '14-0115 TCX', hex: '#B3C79C' },
+        { name: 'Surf Spray',  code: '14-4807 TCX', hex: '#B3C8C1' },
+        { name: 'Niagara',     code: '17-4123 TCX', hex: '#5586A3' },
+        { name: 'Seed Pearl',  code: '12-0703 TCX', hex: '#E6DAC4' },
+        { name: 'Sun Kiss',    code: '12-0807 TCX', hex: '#EBD1BB' },
+        { name: 'Cuban Sand',  code: '15-1314 TCX', hex: '#C1A68D' },
+        { name: 'Dolphin',     code: '16-2901 TCX', hex: '#9B969A' }
+      ]
+    },
+    birds: {
+      num: '04',
+      name: 'Birds of a Feather',
+      themeColor: '#071B1E',
+      caustic: [123, 210, 190],
+      desc: 'Iridescent peacock and mallard plumage — pairing Aqua Splash with shimmering TPM metallics.',
+      swatches: [
+        { name: 'Aqua Splash',        code: '14-4812 TCX', hex: '#84CED0' },
+        { name: 'Polished Turquoise', code: '20-0148 TPM', hex: '#288BA8', metallic: true },
+        { name: 'Diode Blue',         code: '20-0147 TPM', hex: '#3A5BC7', metallic: true },
+        { name: 'Celtic Glow',        code: '20-0181 TPM', hex: '#3EA076', metallic: true },
+        { name: 'Amphibious',         code: '20-0178 TPM', hex: '#5D8E80', metallic: true },
+        { name: 'Gold Flake',         code: '16-0748 TCX', hex: '#BB9212' },
+        { name: 'Feather Gray',       code: '15-1305 TCX', hex: '#B9AD9F' },
+        { name: 'Willow',             code: '16-0632 TCX', hex: '#9A8C50' }
+      ]
+    },
+    destinations: {
+      num: '05',
+      name: 'Destinations',
+      themeColor: '#E7E1DC',
+      caustic: [132, 206, 208],
+      desc: 'From exotic bazaar spices to tranquil stone temples and the deep Sea of Belize.',
+      swatches: [
+        { name: 'Aqua Splash',   code: '14-4812 TCX', hex: '#84CED0' },
+        { name: 'Sea of Belize', code: '18-4037 TCX', hex: '#296C97' },
+        { name: 'Spice Route',   code: '17-1345 TCX', hex: '#BA5B3F' },
+        { name: 'Tibetan Red',   code: '19-1934 TCX', hex: '#782A38' },
+        { name: 'Sudan Brown',   code: '18-1160 TCX', hex: '#AD6C2A' },
+        { name: 'Palm',          code: '15-0535 TCX', hex: '#B0AF5F' },
+        { name: 'Tiger’s Eye',   code: '17-1038 TCX', hex: '#977C61' },
+        { name: 'Temple Gray',   code: '13-0005 TCX', hex: '#C9C4C1' }
+      ]
+    },
+    medley: {
+      num: '06',
+      name: 'A Treasured Medley',
+      themeColor: '#151B18',
+      caustic: [200, 224, 150],
+      desc: 'Crystallized minerals, fossilized resins, and glimmering gemstones from beneath the sea.',
+      swatches: [
+        { name: 'Aqua Splash',    code: '14-4812 TCX', hex: '#84CED0' },
+        { name: 'Macaw Green',    code: '16-0230 TCX', hex: '#9CB53F' },
+        { name: 'Sulphur Spring', code: '13-0650 TCX', hex: '#D5D616' },
+        { name: 'Coral Reef',     code: '15-1331 TCX', hex: '#F9A181' },
+        { name: 'Mineral Yellow', code: '15-1046 TCX', hex: '#D39C42' },
+        { name: 'Rhapsody',       code: '16-3817 TCX', hex: '#A086AA' },
+        { name: 'Amber Green',    code: '17-0840 TCX', hex: '#9A803B' },
+        { name: 'Bronze Brown',   code: '18-0937 TCX', hex: '#825E2E' }
+      ]
+    }
+  };
+
+  var ORDER = ['pool', 'space', 'surf', 'birds', 'destinations', 'medley'];
+  var currentPalette = 'pool';
+
+  /* --- Split hero name into buoyant interactive glyphs --------------- */
+  (function () {
+    var idx = 0;
+    [].forEach.call(document.querySelectorAll('[data-letters]'), function (line) {
+      var text = line.getAttribute('data-letters');
+      line.textContent = '';
+      [].forEach.call(text, function (ch) {
+        var span = document.createElement('span');
+        span.className = 'ch';
+        span.textContent = ch;
+        span.style.setProperty('--i', idx++);
+        line.appendChild(span);
+      });
+    });
+  })();
+
+  /* --- Toast helper -------------------------------------------------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('show');
+    }, 2000);
+  }
+
+  function copyText(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(label || ('copied ' + text));
+      }).catch(function () {
+        showToast(text);
+      });
+    } else {
+      showToast(text);
+    }
+  }
+
+  /* --- Live Helsinki Clock ------------------------------------------- */
+  (function () {
+    var el = document.getElementById('hel-clock');
+    if (!el) return;
+    var fmt;
+    try {
+      fmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Helsinki',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+    } catch (e) {
+      fmt = null;
+    }
+    function tick() {
+      el.textContent = fmt ? fmt.format(new Date()) : new Date().toTimeString().slice(0, 8);
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  /* --- Palette Switcher + Card Back Swatches ------------------------- */
+  var backTitle = document.getElementById('back-title');
+  var backDesc = document.getElementById('back-desc');
+  var swatchGrid = document.getElementById('swatch-grid');
+  var dockActive = document.getElementById('dock-active');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function renderSwatches(key) {
+    var p = PALETTES[key];
+    if (!p || !swatchGrid) return;
+    backTitle.textContent = p.name;
+    backDesc.textContent = p.desc;
+    swatchGrid.innerHTML = '';
+    p.swatches.forEach(function (sw) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mini-swatch';
+      btn.setAttribute('aria-label', 'Copy ' + sw.name + ' ' + sw.hex);
+      var chipStyle = sw.metallic
+        ? 'background:linear-gradient(125deg,' + sw.hex + ' 0%,#f5f2e4 46%,' + sw.hex + ' 100%)'
+        : 'background:' + sw.hex;
+      btn.innerHTML =
+        '<span class="mini-chip" style="' + chipStyle + '"></span>' +
+        '<span class="mini-info">' +
+          '<span class="mini-name">' + sw.name + '</span>' +
+          '<span class="mini-hex">' + sw.hex + '</span>' +
+        '</span>';
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        copyText(sw.hex, sw.name + ' · copied ' + sw.hex);
+      });
+      swatchGrid.appendChild(btn);
+    });
+  }
+
+  var addRipple = function () {};
+
+  function applyPalette(key, originEvent) {
+    if (!PALETTES[key]) return;
+    currentPalette = key;
+    document.documentElement.setAttribute('data-palette', key);
+    var p = PALETTES[key];
+    if (dockActive) dockActive.textContent = p.num + ' · ' + p.name;
+    if (themeMeta) themeMeta.setAttribute('content', p.themeColor);
+
+    [].forEach.call(document.querySelectorAll('[data-set-palette]'), function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-set-palette') === key ? 'true' : 'false');
+    });
+
+    renderSwatches(key);
+
+    if (originEvent && typeof originEvent.clientX === 'number') {
+      addRipple(originEvent.clientX, originEvent.clientY, 1.4);
+    } else {
+      addRipple(innerWidth * 0.5, innerHeight * 0.45, 1.4);
+    }
+
+    try {
+      history.replaceState(null, '', '#' + key);
+    } catch (e) {}
+  }
+
+  [].forEach.call(document.querySelectorAll('[data-set-palette]'), function (btn) {
+    btn.addEventListener('click', function (e) {
+      applyPalette(btn.getAttribute('data-set-palette'), e);
+    });
+  });
+
+  // Keyboard shortcuts 1-6 switch official palettes
+  addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    var n = parseInt(e.key, 10);
+    if (n >= 1 && n <= ORDER.length) {
+      applyPalette(ORDER[n - 1]);
+      showToast(PALETTES[ORDER[n - 1]].num + ' · ' + PALETTES[ORDER[n - 1]].name);
+    }
+  });
+
+  /* --- Email Copy + Meow Easter Egg ---------------------------------- */
+  [].forEach.call(document.querySelectorAll('[data-copy-email]'), function (el) {
+    el.addEventListener('click', function (e) {
+      addRipple(e.clientX, e.clientY, 0.9);
+      copyText('murdho@murdho.com', 'copied murdho@murdho.com');
+    });
+  });
+
+  var meowEl = document.getElementById('meow-tag');
+  if (meowEl) {
+    var meows = ['meow 🐾', 'mrrp~', 'purr.exe running', 'aqua cat says meow'];
+    var mIdx = 0;
+    function doMeow(e) {
+      showToast(meows[mIdx++ % meows.length]);
+      if (e && typeof e.clientX === 'number') addRipple(e.clientX, e.clientY, 1.1);
+    }
+    meowEl.addEventListener('click', doMeow);
+    meowEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doMeow(e); }
+    });
+  }
+
+  /* --- 3D Pantone Collector Card: Tilt, Sheen & Flip ----------------- */
+  (function () {
+    var card = document.getElementById('pantone-card');
+    if (!card) return;
+
+    function toggleFlip() {
+      var flipped = card.classList.toggle('is-flipped');
+      card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+    }
+
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('.mini-swatch')) return;
+      toggleFlip();
+    });
+
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleFlip();
+      }
+    });
+
+    if (!FINE || REDUCED) return;
+
+    card.addEventListener('pointerenter', function () {
+      card.classList.add('is-tilting');
+    });
+
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width;
+      var py = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--ry', ((px - 0.5) * 14).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', ((0.5 - py) * 12).toFixed(2) + 'deg');
+      card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+    });
+
+    card.addEventListener('pointerleave', function () {
+      card.classList.remove('is-tilting');
+      card.style.setProperty('--ry', '0deg');
+      card.style.setProperty('--rx', '0deg');
+    });
+  })();
+
+  /* --- Eye Catchlight Glint (homage to classic murdho.com) ----------- */
+  (function () {
+    if (REDUCED) return;
+    var glint = document.querySelector('.glint');
+    if (!glint) return;
+    function twinkle() {
+      var dur = 750 + Math.random() * 500;
+      glint.style.setProperty('--gdur', dur.toFixed(0) + 'ms');
+      glint.classList.add('flash');
+      setTimeout(function () {
+        glint.classList.remove('flash');
+        setTimeout(twinkle, 3400 + Math.random() * 6800);
+      }, dur + 60);
+    }
+    setTimeout(twinkle, 1600 + Math.random() * 2000);
+  })();
+
+  /* --- Real-time Aquatic Caustics & Interactive Water Ripples -------- */
+  (function () {
+    var canvas = document.getElementById('caustics');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var w = 0, h = 0, dpr = 1;
+    var ripples = [];
+    var pointer = { x: -999, y: -999, lastX: -999, lastY: -999 };
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = innerWidth;
+      h = innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    addEventListener('resize', resize, { passive: true });
+
+    addRipple = function (x, y, strength) {
+      if (REDUCED) return;
+      ripples.push({
+        x: x,
+        y: y,
+        r: 6,
+        maxR: Math.max(w, h) * 0.28 * (strength || 1),
+        speed: 3.4 + (strength || 1) * 1.4,
+        alpha: 0.55 * (strength || 1)
+      });
+      if (ripples.length > 14) ripples.shift();
+    };
+
+    // Click anywhere on empty space to drop a splash ripple
+    addEventListener('pointerdown', function (e) {
+      if (e.target.closest('a, button, .pantone-card')) return;
+      addRipple(e.clientX, e.clientY, 1.15);
+    }, { passive: true });
+
+    if (FINE && !REDUCED) {
+      addEventListener('pointermove', function (e) {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        var dx = pointer.x - pointer.lastX;
+        var dy = pointer.y - pointer.lastY;
+        if (dx * dx + dy * dy > 3200) {
+          pointer.lastX = pointer.x;
+          pointer.lastY = pointer.y;
+          addRipple(pointer.x, pointer.y, 0.42);
+        }
+      }, { passive: true });
+    }
+
+    // Soft caustic ribbons built from drifting harmonic sine-wave loops
+    var blobs = [];
+    for (var i = 0; i < 9; i++) {
+      blobs.push({
+        x: (i / 9) + 0.05,
+        y: ((i * 0.37) % 1),
+        rx: 0.16 + (i % 3) * 0.08,
+        ry: 0.12 + ((i + 1) % 3) * 0.07,
+        spd: 0.00028 + (i % 4) * 0.00009,
+        phase: i * 1.37
+      });
+    }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+      var rgb = (PALETTES[currentPalette] || PALETTES.pool).caustic;
+      var col = rgb[0] + ',' + rgb[1] + ',' + rgb[2];
+
+      // 1. Drifting sunlit caustic blooms
+      for (var i = 0; i < blobs.length; i++) {
+        var b = blobs[i];
+        var cx = (b.x + Math.sin(t * b.spd + b.phase) * 0.12) * w;
+        var cy = (b.y + Math.cos(t * b.spd * 1.2 + b.phase) * 0.11) * h;
+        var rad = Math.max(w * b.rx, h * b.ry);
+
+        var g = ctx.createRadialGradient(cx, cy, rad * 0.05, cx, cy, rad);
+        g.addColorStop(0,   'rgba(' + col + ',0.20)');
+        g.addColorStop(0.55,'rgba(' + col + ',0.08)');
+        g.addColorStop(0.82,'rgba(' + col + ',0.14)');
+        g.addColorStop(1,   'rgba(' + col + ',0)');
+
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Crisp refracted water-light filament curves
+      ctx.lineWidth = 1.25;
+      for (var k = 0; k < 5; k++) {
+        var baseY = (h / 5) * (k + 0.5);
+        ctx.strokeStyle = 'rgba(' + col + ',' + (0.14 + (k % 2) * 0.06) + ')';
+        ctx.beginPath();
+        for (var x = 0; x <= w; x += 28) {
+          var y = baseY
+            + Math.sin(x * 0.0042 + t * 0.00055 + k * 1.4) * 34
+            + Math.cos(x * 0.0091 - t * 0.00038 + k * 2.1) * 16;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      // 3. Expanding splash ripples
+      for (var j = ripples.length - 1; j >= 0; j--) {
+        var rp = ripples[j];
+        rp.r += rp.speed;
+        rp.speed *= 0.985;
+        var prog = rp.r / rp.maxR;
+        if (prog >= 1) {
+          ripples.splice(j, 1);
+          continue;
+        }
+        var a = rp.alpha * (1 - prog) * (1 - prog);
+        ctx.strokeStyle = 'rgba(' + col + ',' + a.toFixed(3) + ')';
+        ctx.lineWidth = 2.2 * (1 - prog * 0.65);
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // inner echo ring
+        if (rp.r > 22) {
+          ctx.strokeStyle = 'rgba(' + col + ',' + (a * 0.45).toFixed(3) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r * 0.72, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      if (!REDUCED) requestAnimationFrame(draw);
+    }
+
+    draw(0);
+  })();
+
+  /* --- Initial palette from URL hash if present ---------------------- */
+  var hash = (location.hash || '').replace(/^#/, '').toLowerCase();
+  applyPalette(PALETTES[hash] ? hash : 'pool');
+
+  /* --- Devtools console Easter egg ----------------------------------- */
+  console.log(
+    '%c YOU are not in the sudoers file. This incident will be reported. (PANTONE 14-4812 Aqua Splash) ',
+    'color:#06232B;' +
+    'background:#85CED1;' +
+    'border:1px solid #06232B;' +
+    'border-radius:6px;' +
+    'display:inline-block;' +
+    'margin:14px 0;' +
+    'padding:10px 14px;' +
+    'font:600 13px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;' +
+    'letter-spacing:.02em;'
+  );
+})();
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"ae2cb87b599e453a9872851351a885df"}'></script>
+<!-- End Cloudflare Web Analytics -->
+
+</body>
+</html>
