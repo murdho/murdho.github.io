@@ -150,7 +150,7 @@ body {
 
 .vessel {
   position: relative;
-  width: min(100%, 820px);
+  width: min(100%, 640px);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
