@@ -303,19 +303,15 @@ body {
   color: var(--ink-soft);
 }
 
-.meow-trigger {
-  position: relative;
-  display: inline-block;
-}
-
-/* iOS-style Aqua Splash click counter badge perched top-right of meow */
+/* iOS-style Aqua Splash click counter badge perched top-right of the card */
 .meow-badge {
   position: absolute;
-  top: -10px;
-  right: -18px;
-  min-width: 19px;
-  height: 19px;
-  padding: 0 5px;
+  top: -11px;
+  right: -11px;
+  z-index: 4;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
@@ -324,12 +320,14 @@ body {
   color: #FFFFFF;
   font-family: var(--sans);
   font-weight: 600;
-  font-size: .66rem;
+  font-size: .82rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
-  border: 1.5px solid rgba(255, 255, 255, 0.94);
-  box-shadow: 0 3px 10px rgba(24, 98, 108, 0.32);
+  border: 2px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 6px 18px rgba(24, 98, 108, 0.34),
+    0 1px 0 rgba(255, 255, 255, 0.45) inset;
   pointer-events: none;
   opacity: 0;
   transform: scale(0);
