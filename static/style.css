@@ -352,6 +352,80 @@ body {
   100% { transform: scale(1); }
 }
 
+/* --- Milestone Easter-Egg Animations ------------------------------- */
+
+/* 6 → 7 and 67: iconic alternating seesaw "six-seven" weigh-in bob */
+.vessel.fx-67 {
+  animation: fxSixSeven 1.15s cubic-bezier(.36, .07, .19, .97);
+}
+
+@keyframes fxSixSeven {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  14%      { transform: rotate(-4.2deg) translateY(-6px); }
+  30%      { transform: rotate(4.2deg) translateY(3px); }
+  46%      { transform: rotate(-3.6deg) translateY(-5px); }
+  62%      { transform: rotate(3.6deg) translateY(2px); }
+  78%      { transform: rotate(-2deg) translateY(-3px); }
+  90%      { transform: rotate(1.6deg) translateY(1px); }
+}
+
+/* 42: cosmic golden-aqua breath */
+.vessel.fx-42 {
+  box-shadow:
+    0 24px 64px var(--glass-shadow),
+    0 0 65px rgba(247, 238, 202, 0.72),
+    0 2px 14px rgba(255, 255, 255, 0.65) inset;
+}
+
+/* 69: cheeky badge flip */
+.meow-badge.fx-69 {
+  animation: fxFlip69 .85s cubic-bezier(.22, 1.28, .36, 1);
+}
+
+@keyframes fxFlip69 {
+  0%   { transform: scale(1) rotate(0deg); }
+  45%  { transform: scale(1.32) rotate(180deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+/* 100: jubilant bouncy splash */
+.vessel.fx-100 {
+  animation: fxBounce100 .8s cubic-bezier(.2, 1.45, .35, 1);
+}
+
+@keyframes fxBounce100 {
+  0%, 100% { transform: translateY(0) scale(1); }
+  28%      { transform: translateY(-10px) scale(1.03); }
+  58%      { transform: translateY(2px) scale(.99); }
+}
+
+/* 420: dreamy sage drift */
+.vessel.fx-420 {
+  animation: fxDream420 2.6s ease-in-out;
+}
+
+@keyframes fxDream420 {
+  0%, 100% { transform: translateY(0); filter: none; }
+  40%      { transform: translateY(-8px); filter: hue-rotate(-14deg) saturate(1.12); }
+  70%      { transform: translateY(-4px); filter: hue-rotate(-8deg) saturate(1.06); }
+}
+
+/* 666: brief throwback nod to classic crimson murdho.com */
+.meow-badge.fx-666 {
+  background: linear-gradient(180deg, #e04848 0%, #9b1b1b 100%);
+  box-shadow: 0 6px 22px rgba(180, 20, 20, 0.45);
+}
+
+.meow-pop.is-special {
+  font-weight: 400;
+  padding: .52rem 1.05rem;
+  font-size: .84rem;
+  box-shadow:
+    0 14px 34px rgba(18, 74, 86, 0.22),
+    0 0 22px rgba(255, 255, 255, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.95) inset;
+}
+
 .bio a,
 .bio button {
   color: var(--ink);
