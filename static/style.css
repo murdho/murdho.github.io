@@ -52,6 +52,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   background: var(--depth-deep);
+  touch-action: manipulation;
 }
 
 body {
@@ -63,6 +64,7 @@ body {
   font-weight: 300;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  touch-action: manipulation;
 }
 
 ::selection {
@@ -364,7 +366,14 @@ body {
   cursor: pointer;
   padding-left: 0;
   padding-right: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: border-color .2s ease, opacity .2s ease;
+}
+
+#meow {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .bio a:hover,
@@ -415,6 +424,8 @@ body {
   text-decoration: none;
   cursor: pointer;
   appearance: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   box-shadow:
     0 2px 8px rgba(18, 74, 86, 0.08),
     0 1px 0 rgba(255, 255, 255, 0.85) inset;
