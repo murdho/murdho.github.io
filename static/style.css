@@ -311,25 +311,25 @@ body {
 /* iOS-style Aqua Splash click counter badge perched top-right of meow */
 .meow-badge {
   position: absolute;
-  top: -11px;
-  right: -17px;
-  min-width: 18px;
-  height: 18px;
+  top: -10px;
+  right: -18px;
+  min-width: 19px;
+  height: 19px;
   padding: 0 5px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, #85CED1 0%, #4FB4BA 100%);
+  background: linear-gradient(180deg, #85CED1 0%, #52B6BC 100%);
   color: #FFFFFF;
   font-family: var(--sans);
   font-weight: 600;
-  font-size: .64rem;
+  font-size: .66rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
-  border: 1.5px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 3px 10px rgba(24, 98, 108, 0.3);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 3px 10px rgba(24, 98, 108, 0.32);
   pointer-events: none;
   opacity: 0;
   transform: scale(0);
