@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------
    murdho.com
-   Palette sampled directly from the portrait: near-black backdrop,
-   pure saturated red (rim light + data bars), warm amber flesh tones.
+   A sunlit Aqua Splash underwater world — soft pastels, sea-glass
+   materiality, and nothing left to take away.
    --------------------------------------------------------------- */
 
 @font-face {
@@ -14,14 +14,6 @@
 }
 
 @font-face {
-  font-family: 'Big Shoulders Display';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/static/fonts/BigShouldersDisplay-600.woff2") format("woff2");
-}
-
-@font-face {
   font-family: 'Space Grotesk';
   font-style: normal;
   font-weight: 600;
@@ -29,394 +21,236 @@
   src: url("/static/fonts/SpaceGrotesk-600.woff2") format("woff2");
 }
 
-@font-face {
-  font-family: 'Big Shoulders Display';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("/static/fonts/BigShouldersDisplay-800.woff2") format("woff2");
-}
-
 :root {
-  --void: #010102;   /* page black — identical to the portrait's own backdrop */
-  --rails: #6f0000;  /* deep red, off the Rails mug */
-  --rails-red: #d30001; /* the Rails logo red, off rubyonrails.org */
-  --signal: #cf0101; /* the data-bar red */
-  --flare: #fc0000;  /* pure rim-light red — glow only, never type */
-  --ember: #ee8c39;  /* amber highlight — interactive */
-  --skin: #f4bc78;
-  --label-ink: #cfa87c;  /* warm bone, solid — never white-on-alpha */
-  --blink-floor: .52;    /* a blinking element dims, it stays clearly legible */
-  --paper: #fffddf;  /* warm white, the brightest pixel in the portrait */
-  --mute: rgba(255, 253, 223, 0.74);
-  --rule: rgba(207, 1, 1, 0.26);
+  /* Core sunlit Aqua Splash & soft water-lily pastels */
+  --aqua: #85CED1;
+  --depth-mid: #69A8B0;
+  --depth-deep: #548E9C;
+  --ink: #0C3640;
+  --ink-soft: #265663;
+  --ink-whisper: #3E6F7B;
 
-  --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
-  --label: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  /* Sun-washed pastel sea-glass accents (zero harsh reds/neons) */
+  --p-aqua: #C8ECEE;
+  --p-seafoam: #CBEAD9;
+  --p-peach: #F7DFD2;
+  --p-sun: #F7EECA;
+  --p-lavender: #DFDEF2;
+  --p-petal: #F3DCE4;
+
+  --glass: rgba(242, 251, 250, 0.46);
+  --glass-edge: rgba(255, 255, 255, 0.74);
+  --glass-shadow: rgba(16, 68, 80, 0.2);
+
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--depth-mid);
+}
 
 body {
   margin: 0;
   min-height: 100svh;
-  background: var(--void);
-  color: var(--paper);
+  background:
+    radial-gradient(ellipse 110% 70% at 50% 100%, var(--depth-deep), transparent 72%),
+    linear-gradient(to bottom, var(--aqua) 0%, var(--depth-mid) 65%, var(--depth-deep) 100%);
+  color: var(--ink);
   font-family: var(--mono);
   font-weight: 300;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-::selection { background: var(--signal); color: var(--paper); }
+::selection {
+  background: var(--p-peach);
+  color: var(--ink);
+}
 
 :focus-visible {
-  outline: 2px solid var(--ember);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
-/* --- signature: the data-bar field the portrait dissolves into ------ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
-.bars {
+/* --- Physical Water World Backdrop --------------------------------- */
+
+.world {
   position: fixed;
-  /* overscan, so the depth shift never drags an empty edge into view */
-  inset: -32px;
+  inset: -24px;
   z-index: 0;
   pointer-events: none;
-  opacity: 0;
-  /* held back from the text column, strongest at the edges */
-  -webkit-mask-image: linear-gradient(to right,
-    rgba(0,0,0,.95) 0%, rgba(0,0,0,.18) 20%, rgba(0,0,0,.08) 48%,
-    rgba(0,0,0,.38) 72%, rgba(0,0,0,.9) 100%);
-  mask-image: linear-gradient(to right,
-    rgba(0,0,0,.95) 0%, rgba(0,0,0,.18) 20%, rgba(0,0,0,.08) 48%,
-    rgba(0,0,0,.38) 72%, rgba(0,0,0,.9) 100%);
-  animation: barsIn 1.1s ease-out .05s forwards;
-  transform: translate3d(var(--bx, 0px), var(--by, 0px), 0);
-  transition: transform 1.1s cubic-bezier(.2, .7, .3, 1);
+  overflow: hidden;
+  transform: translate3d(var(--wx, 0px), var(--wy, 0px), 0);
+  transition: transform 1.2s cubic-bezier(.18, .72, .26, 1);
 }
 
-/* oversized so the slow drift never exposes an edge */
-.bars svg {
-  display: block;
+.world-art {
   position: absolute;
-  left: 0;
-  top: -6%;
+  inset: 0;
   width: 100%;
-  height: 112%;
-  animation: barDrift 34s ease-in-out infinite alternate;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+  animation: waterBreath 22s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
-.bars rect { opacity: var(--o); }
+/* gentle atmospheric depth vignette so lower glass feels nestled in water */
+.world-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 85% 42% at 50% 100%, rgba(72, 134, 146, 0.42), transparent 74%),
+    linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.04) 0%,
+      transparent 48%,
+      rgba(84, 142, 156, 0.24) 100%);
+}
 
-/* the handful of bright filaments cut out and strike back like a bad tube */
-.bars .hot { animation: filament 7s steps(1, end) infinite; }
-
-.vignette {
+#water {
   position: fixed;
   inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 70% 55% at 72% 50%, rgba(207,1,1,.10), transparent 70%),
-    linear-gradient(to bottom, transparent 60%, var(--void) 100%);
-}
-
-/* --- layout -------------------------------------------------------- */
-
-.wrap {
-  position: relative;
+  width: 100%;
+  height: 100%;
   z-index: 1;
+  pointer-events: none;
+}
+
+/* --- Stage: let the Art Nouveau water canopy breathe unobstructed --- */
+
+.stage {
+  position: relative;
+  z-index: 2;
   min-height: 100svh;
-  max-width: 1340px;
-  margin: 0 auto;
-  padding: clamp(1.75rem, 4vw, 3.5rem);
-  display: grid;
-  gap: 0 clamp(2rem, 5vw, 5rem);
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 440px);
-  grid-template-areas:
-    "head portrait"
-    "rows portrait";
-  align-content: center;
-}
-
-.head { grid-area: head; }
-.rows { grid-area: rows; }
-.portrait { grid-area: portrait; align-self: center; }
-
-/* --- hero ---------------------------------------------------------- */
-
-.eyebrow {
-  margin: 0 0 clamp(.7rem, 1.6vw, 1.1rem);
   display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   align-items: center;
-  gap: .7rem;
-  font-family: var(--label);
-  font-weight: 600;
-  font-size: clamp(.78rem, .95vw, .88rem);
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--label-ink);
+  padding: clamp(1rem, 3vw, 2.25rem);
+  padding-bottom: clamp(1.75rem, 5.5vh, 3.75rem);
+  transition: opacity .65s cubic-bezier(.22, .8, .3, 1),
+              transform .65s cubic-bezier(.22, .8, .3, 1);
+}
+
+body.is-gazing .stage {
   opacity: 0;
-  animation: slideInLeft .7s cubic-bezier(.2,.7,.3,1) .45s forwards;
+  transform: translateY(18px) scale(.985);
+  pointer-events: none;
 }
 
-.eyebrow::before {
-  content: "";
-  width: 26px;
-  height: 2px;
-  background: var(--signal);
-  box-shadow: 0 0 12px rgba(252, 0, 0, .8);
-}
+/* --- Floating Sea-Glass Vessel ------------------------------------- */
 
-.name {
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(4rem, 11.5vw, 10.5rem);
-  line-height: .8;
-  letter-spacing: -.015em;
-  text-transform: uppercase;
-}
-
-/* The word sways and the .fly inside it flies in. They have to be separate
-   elements: both animate transform, so on one element the sway could only
-   start after the entrance finished — the word visibly arrived, settled,
-   then began moving again. Split apart, the two compose and the sway is
-   running from the first frame. */
-.name > span {
-  /* shrink-wrap to the text: as a full-width block, transform-origin:center
-     lands on the middle of the *column*, which for the shorter word sits
-     way off to the right of its own centre and hinges it there */
-  display: table;
-  transform: perspective(620px) rotateY(0deg);
-  animation: sway var(--sway, 7.2s) ease-in-out
-             var(--sway-delay, 0s) infinite;
-}
-
-.name .fly {
-  display: block;
-  opacity: 0;
-  animation-duration: 1.05s;
-  animation-timing-function: cubic-bezier(.16, .84, .28, 1.04);
-  animation-delay: .5s;
-  animation-fill-mode: forwards;
-}
-
-.name .given .fly  { animation-name: flyInLeft; }
-.name .family .fly { animation-name: flyInRight; }
-
-.name .given {
-  --sway-a: 36deg;
-  --sway: 7.2s;
-  --hue: var(--paper);
-  color: var(--hue);
-  transform-origin: center center;
-}
-
-.name .family {
-  --sway-a: -36deg;    /* negative mirrors the whole arc, not just its ends */
-  --sway: 8.6s;        /* deliberately not a multiple of the other period */
-  transform-origin: center center;
-  --hue: var(--rails-red);
-  color: var(--hue);
-  text-shadow: 0 0 34px rgba(211, 0, 1, .45);
-}
-
-.name .ltr { display: inline; }
-
-.rule {
-  height: 1px;
-  margin: clamp(1.4rem, 3vw, 2.4rem) 0 0;
-  background: linear-gradient(to right, var(--flare), var(--rails) 55%, transparent);
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: drawRule .9s cubic-bezier(.5,0,.2,1) .9s forwards;
-}
-
-/* --- spec rows ----------------------------------------------------- */
-
-.rows {
-  margin: 0;
-  padding-top: clamp(.4rem, 1.5vw, 1rem);
-}
-
-.row {
+.vessel {
+  position: relative;
+  width: min(100%, 820px);
   display: grid;
-  /* wide enough for the longest label with its tick fully extended */
-  grid-template-columns: minmax(0, 192px) minmax(0, 1fr);
-  gap: .35rem 1.5rem;
-  align-items: baseline;
-  padding: clamp(.6rem, 1.3vw, .95rem) 0;
-  border-bottom: 1px solid var(--rule);
-  opacity: 0;
-  animation: slideInLeft .7s cubic-bezier(.2,.7,.3,1) forwards;
-}
-
-.row:nth-of-type(even) { animation-name: slideInRight; }
-
-.row:nth-of-type(1) { animation-delay: 1.02s; }
-.row:nth-of-type(2) { animation-delay: 1.12s; }
-.row:nth-of-type(3) { animation-delay: 1.22s; }
-.row:nth-of-type(4) { animation-delay: 1.32s; }
-.row:nth-of-type(5) { animation-delay: 1.42s; }
-.row:nth-of-type(6) { animation-delay: 1.52s; }
-
-.row dt {
-  display: flex;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: .55rem;
-  font-family: var(--label);
-  font-weight: 600;
-  font-size: clamp(.74rem, .88vw, .84rem);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--label-ink);
-  white-space: nowrap;
-  transition: color .28s ease, text-shadow .28s ease;
+  gap: clamp(1.25rem, 2.8vw, 2rem);
+  padding: clamp(1.15rem, 2.4vw, 1.55rem) clamp(1.35rem, 2.8vw, 2rem);
+  border-radius: 30px;
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(1.28);
+  -webkit-backdrop-filter: blur(20px) saturate(1.28);
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    0 24px 64px var(--glass-shadow),
+    0 2px 14px rgba(255, 255, 255, 0.45) inset,
+    0 -1px 0 rgba(84, 142, 156, 0.14) inset;
+  animation: surfaceIn 1.05s cubic-bezier(.18, .86, .26, 1) .12s backwards;
 }
 
-/* the same red tick the eyebrow carries, so every label reads as one family */
-.row dt::before {
+/* subtle sunlit sheen drifting along the top curve of the glass */
+.vessel::before {
   content: "";
-  flex: none;
-  width: 12px;
-  height: 2px;
-  background: var(--rails-red);
-  box-shadow: 0 0 9px rgba(211, 0, 1, .65);
-  transition: width .28s cubic-bezier(.2, .7, .3, 1), background-color .28s ease;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 255, 255, 0.08) 34%,
+    transparent 62%,
+    rgba(247, 223, 210, 0.22) 100%
+  );
 }
 
-.row:hover dt {
-  color: var(--paper);
-  text-shadow: 0 0 16px rgba(211, 0, 1, .55);
-}
-
-.row:hover dt::before {
-  width: 26px;
-  background: var(--flare);
-}
-
-.row dd {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem .3rem;
-  perspective: 600px;
-}
-
-/* Every tag is a filled slab in its own hue off the portrait's heat ramp.
-   Clickable ones carry a firmer edge and go solid + glow on contact. */
-
-.tag {
-  --hue: var(--ember);
-  font-size: clamp(.86rem, 1.05vw, .98rem);
-  line-height: 1;
-  padding: .38rem .6rem;
-  border: 1px solid color-mix(in srgb, var(--hue) 26%, transparent);
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--hue) 15%, transparent);
-  color: var(--hue);
-  white-space: nowrap;
-  transition: color .22s ease, background-color .22s ease,
-              border-color .22s ease, box-shadow .22s ease, transform .22s ease;
-}
-
-/* facts — not going anywhere, and the cursor says so */
-span.tag { cursor: not-allowed; }
-
-span.tag:hover {
-  background: color-mix(in srgb, var(--hue) 26%, transparent);
-  border-color: color-mix(in srgb, var(--hue) 45%, transparent);
-  transform: translateY(-1px) translateZ(7px);
-}
-
-a.tag {
-  border-color: color-mix(in srgb, var(--hue) 48%, transparent);
-  text-decoration: none;
-}
-
-a.tag:hover,
-a.tag:focus-visible {
-  color: var(--void);
-  background: var(--hue);
-  border-color: var(--hue);
-  box-shadow: 0 0 30px color-mix(in srgb, var(--hue) 50%, transparent),
-              0 10px 22px rgba(0, 0, 0, .55);
-  transform: translateY(-2px) translateZ(16px);
-}
-
-/* hue assignments last — equal specificity to .tag, so order decides */
-.h-red   { --hue: #ff3b30; }
-.h-flame { --hue: #ff7043; }
-.h-ember { --hue: #ee8c39; }
-.h-amber { --hue: #ffa726; }
-.h-skin  { --hue: #f4bc78; }
-.h-gold  { --hue: #ffd166; }
-
-/* --- portrait ------------------------------------------------------ */
+/* --- Portrait Medallion -------------------------------------------- */
 
 .portrait {
   position: relative;
-  margin: 0;
-  perspective: 1000px;
-  opacity: 0;
-  animation: portraitIn 1.5s cubic-bezier(.2,.7,.3,1) .2s forwards;
+  width: clamp(104px, 14vw, 142px);
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.88),
+    rgba(199, 236, 238, 0.65) 52%,
+    rgba(247, 223, 210, 0.72)
+  );
+  box-shadow:
+    0 12px 30px rgba(18, 74, 86, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.6);
+  transition: transform .5s cubic-bezier(.2, 1.25, .32, 1);
 }
 
-.portrait::before {
-  content: "";
-  position: absolute;
-  inset: -14%;
-  z-index: -1;
-  background: radial-gradient(circle at 52% 48%,
-    rgba(252, 0, 0, .26), rgba(207, 1, 1, .08) 45%, transparent 70%);
-  filter: blur(26px);
+.portrait:hover {
+  transform: translateY(-3px) scale(1.03);
 }
 
-/* the tilt lives on the wrapper, not the image, so anything pinned to a
-   feature of the face rides along with it instead of sliding off */
-.portrait .shot {
+.portrait-inner {
   position: relative;
-  transform: translate3d(var(--px, 0px), var(--py, 0px), 0)
-             rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform .55s cubic-bezier(.2, .7, .3, 1);
-  will-change: transform;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--aqua);
 }
 
 .portrait img {
   display: block;
   width: 100%;
-  height: auto;
-  /* the portrait's backdrop and the page share one black, so fading the
-     edges lets it emerge from the page's own bar field with no seam */
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0, #000 13%, #000 87%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%);
-  mask-image:
-    linear-gradient(to right, transparent 0, #000 13%, #000 87%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+  height: 100%;
+  object-fit: cover;
+  /* gentle pastel sunlit harmonization */
+  filter: saturate(.92) brightness(1.03);
 }
 
-/* A catchlight in his right eye, sitting on the iris highlight the
-   illustration already has. Four-point star: a core plus crossed streaks. */
+/* subtle eye catchlight carried forward from classic murdho.com */
 .glint {
   position: absolute;
   left: 56.3%;
   top: 48%;
-  width: clamp(14px, 5%, 34px);
+  width: 18px;
   aspect-ratio: 1;
   pointer-events: none;
   opacity: 0;
   transform: translate(-50%, -50%) scale(.15);
   background: radial-gradient(circle,
-    #ffffff 0%, rgba(255, 253, 223, .85) 18%, rgba(255, 220, 150, .25) 42%,
-    transparent 68%);
+    #ffffff 0%,
+    rgba(232, 253, 255, .9) 22%,
+    rgba(133, 206, 209, .35) 48%,
+    transparent 72%);
 }
 
 .glint::before,
@@ -424,281 +258,294 @@ a.tag:focus-visible {
   content: "";
   position: absolute;
   background: linear-gradient(to right,
-    transparent, #fffdf0 48%, #fffdf0 52%, transparent);
+    transparent, #ffffff 48%, #ffffff 52%, transparent);
 }
 
-.glint::before { left: -18%; right: -18%; top: 47%; height: 6%; }
-
+.glint::before { left: -20%; right: -20%; top: 47%; height: 6%; }
 .glint::after {
-  top: -18%;
-  bottom: -18%;
+  top: -20%;
+  bottom: -20%;
   left: 47%;
   width: 6%;
   background: linear-gradient(to bottom,
-    transparent, #fffdf0 48%, #fffdf0 52%, transparent);
+    transparent, #ffffff 48%, #ffffff 52%, transparent);
 }
 
 .glint.flash { animation: glint var(--gdur, 900ms) ease-out 1; }
 
+/* --- Distilled Content --------------------------------------------- */
+
+.content {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+}
+
+.title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem .85rem;
+}
+
+.display-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  line-height: 1;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+
+.location {
+  font-family: var(--mono);
+  font-size: .78rem;
+  color: var(--ink-whisper);
+  letter-spacing: .04em;
+}
+
+.bio {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(.8rem, 1.05vw, .88rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.bio a,
+.bio button {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(12, 54, 64, 0.28);
+  padding-bottom: 1px;
+  background: none;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  font: inherit;
+  cursor: pointer;
+  padding-left: 0;
+  padding-right: 0;
+  transition: border-color .2s ease, opacity .2s ease;
+}
+
+.bio a:hover,
+.bio button:hover {
+  border-bottom-color: var(--ink);
+}
+
+.bio .dot {
+  opacity: .4;
+  margin: 0 .28rem;
+}
+
+.bio .phrase {
+  white-space: nowrap;
+}
+
+/* --- Sun-Washed Pastel Sea-Glass Pebbles --------------------------- */
+
+.links {
+  margin-top: .35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .38rem;
+}
+
+.pebble {
+  --tint: var(--p-aqua);
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+  padding: .42rem .72rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tint) 76%, rgba(255, 255, 255, 0.7));
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: .78rem;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  appearance: none;
+  box-shadow:
+    0 2px 8px rgba(18, 74, 86, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.85) inset;
+  transition:
+    transform .28s cubic-bezier(.2, 1.35, .35, 1),
+    background-color .22s ease,
+    box-shadow .26s ease;
+}
+
+.pebble:hover,
+.pebble:focus-visible {
+  background: var(--tint);
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 20px rgba(18, 74, 86, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.95) inset;
+}
+
+.pebble.p-aqua     { --tint: var(--p-aqua); }
+.pebble.p-seafoam  { --tint: var(--p-seafoam); }
+.pebble.p-peach    { --tint: var(--p-peach); }
+.pebble.p-sun      { --tint: var(--p-sun); }
+.pebble.p-lavender { --tint: var(--p-lavender); }
+.pebble.p-petal    { --tint: var(--p-petal); }
+
+/* --- Silent Water-Gaze Toggle (bottom-right) ----------------------- */
+
+.gaze-btn {
+  position: fixed;
+  right: clamp(.9rem, 2.2vw, 1.5rem);
+  bottom: clamp(.9rem, 2.2vw, 1.5rem);
+  z-index: 6;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  background: rgba(248, 252, 251, 0.34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  opacity: .72;
+  transition: opacity .25s ease, transform .3s cubic-bezier(.2, 1.35, .35, 1), background-color .25s ease;
+}
+
+.gaze-btn:hover {
+  opacity: 1;
+  background: rgba(248, 252, 251, 0.65);
+  transform: scale(1.08);
+}
+
+.gaze-btn svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+}
+
+/* --- Whisper Toast ------------------------------------------------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  top: 1.4rem;
+  z-index: 20;
+  padding: .5rem 1rem;
+  border-radius: 999px;
+  background: rgba(248, 252, 251, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  box-shadow: 0 10px 28px rgba(18, 74, 86, 0.16);
+  font-family: var(--mono);
+  font-size: .78rem;
+  letter-spacing: .02em;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -10px) scale(.96);
+  transition: opacity .25s ease, transform .3s cubic-bezier(.2, 1.3, .35, 1);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* --- Motion -------------------------------------------------------- */
+
+@keyframes waterBreath {
+  from { transform: scale(1.02) translateY(0px); }
+  to   { transform: scale(1.06) translateY(-10px); }
+}
+
+@keyframes surfaceIn {
+  from { opacity: 0; transform: translateY(22px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 @keyframes glint {
   0%   { opacity: 0;   transform: translate(-50%, -50%) scale(.1)  rotate(-12deg); }
   18%  { opacity: 1;   transform: translate(-50%, -50%) scale(1)   rotate(4deg); }
-  42%  { opacity: .55; transform: translate(-50%, -50%) scale(.62) rotate(14deg); }
-  62%  { opacity: .9;  transform: translate(-50%, -50%) scale(.85) rotate(20deg); }
+  45%  { opacity: .55; transform: translate(-50%, -50%) scale(.64) rotate(14deg); }
+  66%  { opacity: .92; transform: translate(-50%, -50%) scale(.88) rotate(20deg); }
   100% { opacity: 0;   transform: translate(-50%, -50%) scale(.1)  rotate(34deg); }
 }
 
-/* --- motion -------------------------------------------------------- */
+/* --- Responsive: preserve full Art Nouveau canopy on tall phones --- */
 
-@keyframes riseIn {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* the two name lines launch from opposite sides on the same beat and
-   pass each other; everything else alternates in behind them */
-@keyframes flyInLeft {
-  from { opacity: 0; transform: perspective(620px) translateX(-70%) translateZ(-260px) rotateY(34deg); }
-  to   { opacity: 1; transform: perspective(620px) translateX(0) translateZ(0) rotateY(0deg); }
-}
-
-@keyframes flyInRight {
-  from { opacity: 0; transform: perspective(620px) translateX(70%) translateZ(-260px) rotateY(-34deg); }
-  to   { opacity: 1; transform: perspective(620px) translateX(0) translateZ(0) rotateY(0deg); }
-}
-
-@keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-52px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes slideInRight {
-  from { opacity: 0; transform: translateX(52px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes drawRule {
-  to { transform: scaleX(1); }
-}
-
-@keyframes barsIn {
-  to { opacity: .6; }
-}
-
-@keyframes barDrift {
-  from { transform: translateY(0); }
-  to   { transform: translateY(-5%); }
-}
-
-@keyframes filament {
-  0%, 88%, 100% { opacity: var(--o); }
-  90%           { opacity: calc(var(--o) * .2); }
-  93%           { opacity: 1; }
-  95%           { opacity: calc(var(--o) * .5); }
-}
-
-/* A failing sign, not a strobe: opacity snaps rather than fades (steps),
-   and every pattern holds properly dark before it catches again. The one
-   exception is the voltage sag, which really does ramp. */
-@keyframes blinkA {          /* stutters twice, then catches */
-  0%   { opacity: 1; }
-  11%  { opacity: var(--blink-floor, .52); }
-  21%  { opacity: 1; }
-  28%  { opacity: var(--blink-floor, .52); }
-  38%  { opacity: .88; }
-  46%  { opacity: var(--blink-floor, .52); }
-  57%  { opacity: 1; }
-  100% { opacity: 1; }
-}
-
-@keyframes blinkB {          /* voltage sag — the one that ramps */
-  0%   { opacity: 1; }
-  12%  { opacity: .74; }
-  32%  { opacity: var(--blink-floor, .52); }
-  55%  { opacity: .68; }
-  76%  { opacity: var(--blink-floor, .52); }
-  93%  { opacity: 1; }
-  100% { opacity: 1; }
-}
-
-@keyframes blinkC {          /* clean dropout, dark for a beat */
-  0%   { opacity: 1; }
-  24%  { opacity: var(--blink-floor, .52); }
-  56%  { opacity: 1; }
-  100% { opacity: 1; }
-}
-
-@keyframes blinkD {          /* struggles to relight */
-  0%   { opacity: 1; }
-  8%   { opacity: var(--blink-floor, .52); }
-  29%  { opacity: .66; }
-  35%  { opacity: var(--blink-floor, .52); }
-  57%  { opacity: .92; }
-  63%  { opacity: var(--blink-floor, .52); }
-  72%  { opacity: 1; }
-  100% { opacity: 1; }
-}
-
-.tag.blinking,
-.name span.blinking {
-  animation-duration: var(--bdur, 1100ms);
-  animation-timing-function: steps(1, end);
-  animation-iteration-count: 1;
-  animation-fill-mode: none;
-}
-
-/* the sag is the only one that should glide */
-.tag.blinking.bkB,
-.name span.blinking.bkB { animation-timing-function: linear; }
-
-/* the surname's red is only 3.75:1 at full strength, so it has far less
-   room to dim than anything else before it sinks into the background */
-/* how far a letter may dim. The two words are nowhere near each other:
-   the warm white has headroom to spare, the Rails red almost none. */
-.name .given  { --blink-floor: .38; }
-.name .family { --blink-floor: .56; }
-
-/* Once a word lands it keeps breathing: the lean eases between its full
-   angle and a fraction of it, for ever. The two run at different periods
-   so they drift out of step instead of pumping in unison. */
-/* A plain two-stop swing is a pure sine — regular enough that the eye
-   predicts it. Wandering between uneven angles instead never repeats the
-   same arc twice within a cycle, and the two words run on periods that do
-   not divide into each other, so they drift rather than mirror in lockstep. */
-@keyframes sway {
-  0%, 100% { transform: perspective(620px) rotateY(var(--sway-a, 36deg)); }
-  13%  { transform: perspective(620px) rotateY(calc(var(--sway-a, 36deg) * -0.58)); }
-  26%  { transform: perspective(620px) rotateY(calc(var(--sway-a, 36deg) *  0.79)); }
-  40%  { transform: perspective(620px) rotateY(calc(var(--sway-a, 36deg) * -1)); }
-  55%  { transform: perspective(620px) rotateY(calc(var(--sway-a, 36deg) *  0.28)); }
-  69%  { transform: perspective(620px) rotateY(calc(var(--sway-a, 36deg) * -0.84)); }
-  85%  { transform: perspective(620px) rotateY(calc(var(--sway-a, 36deg) *  0.61)); }
-}
-
-
-
-/* The letters dim by colour, not opacity. The name carries negative
-   letter-spacing so neighbouring glyphs overlap slightly; a translucent
-   letter shows the one underneath through that overlap. Mixing the hue
-   toward the page black lands on the same brightness while staying fully
-   opaque, so there is nothing to see through. */
-.name .ltr {
-  --dim: color-mix(in srgb, var(--hue)
-                   calc(var(--blink-floor, .5) * 100%), var(--void));
-}
-
-@keyframes litA {
-  0%, 100% { color: var(--hue); }
-  11%  { color: var(--dim); }
-  21%  { color: var(--hue); }
-  28%  { color: var(--dim); }
-  38%  { color: color-mix(in srgb, var(--hue) 88%, var(--void)); }
-  46%  { color: var(--dim); }
-  57%  { color: var(--hue); }
-}
-
-@keyframes litB {
-  0%, 100% { color: var(--hue); }
-  12%  { color: color-mix(in srgb, var(--hue) 74%, var(--void)); }
-  32%  { color: var(--dim); }
-  55%  { color: color-mix(in srgb, var(--hue) 68%, var(--void)); }
-  76%  { color: var(--dim); }
-  93%  { color: var(--hue); }
-}
-
-@keyframes litC {
-  0%, 100% { color: var(--hue); }
-  24%  { color: var(--dim); }
-  56%  { color: var(--hue); }
-}
-
-@keyframes litD {
-  0%, 100% { color: var(--hue); }
-  8%   { color: var(--dim); }
-  29%  { color: color-mix(in srgb, var(--hue) 66%, var(--void)); }
-  35%  { color: var(--dim); }
-  57%  { color: color-mix(in srgb, var(--hue) 92%, var(--void)); }
-  63%  { color: var(--dim); }
-  72%  { color: var(--hue); }
-}
-
-/* four classes beats the .name span.blinking.bkN rules below */
-.name .ltr.blinking.bkA { animation-name: litA; }
-.name .ltr.blinking.bkB { animation-name: litB; }
-.name .ltr.blinking.bkC { animation-name: litC; }
-.name .ltr.blinking.bkD { animation-name: litD; }
-
-.tag.blinking.bkA, .name span.blinking.bkA { animation-name: blinkA; }
-.tag.blinking.bkB, .name span.blinking.bkB { animation-name: blinkB; }
-.tag.blinking.bkC, .name span.blinking.bkC { animation-name: blinkC; }
-.tag.blinking.bkD, .name span.blinking.bkD { animation-name: blinkD; }
-
-@keyframes portraitIn {
-  from { opacity: 0; transform: translateX(9%) scale(.965); }
-  to   { opacity: 1; transform: translateX(0) scale(1); }
-}
-
-/* --- responsive ---------------------------------------------------- */
-
-@media (max-width: 900px) {
-  .wrap {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "head" "portrait" "rows";
-    gap: 0;
-    align-content: start;
-    padding-top: clamp(2rem, 8vw, 3rem);
-    padding-bottom: clamp(2.5rem, 8vw, 4rem);
-  }
-
-  .portrait {
-    width: min(78%, 340px);
-    margin: clamp(1rem, 4vw, 2rem) auto clamp(.5rem, 2vw, 1rem);
-  }
-
-  .rule { margin-top: clamp(1.2rem, 4vw, 1.8rem); }
-
-  .row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: .5rem;
-  }
-
-  .bars {
-    -webkit-mask-image: linear-gradient(to right,
-      rgba(0,0,0,.9) 0%, rgba(0,0,0,.14) 32%, rgba(0,0,0,.14) 68%, rgba(0,0,0,.9) 100%);
-    mask-image: linear-gradient(to right,
-      rgba(0,0,0,.9) 0%, rgba(0,0,0,.14) 32%, rgba(0,0,0,.14) 68%, rgba(0,0,0,.9) 100%);
-  }
-}
-
-/* small phones: claw back the margin the rows need to stay on one line */
-@media (max-width: 430px) {
-  .wrap {
-    padding-left: 1.15rem;
-    padding-right: 1.15rem;
-  }
-
-  .tag {
-    padding-left: .48rem;
-    padding-right: .48rem;
-  }
-
-  .row dd { gap: .35rem .25rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .eyebrow, .name span, .row, .portrait, .bars {
-    animation: none;
-    opacity: 1;
+@media (max-width: 760px) {
+  .world {
+    inset: 0;
     transform: none;
   }
-  .bars { opacity: .6; }
-  .bars svg, .bars .hot { animation: none; }
-  .tag.blinking, .name span.blinking { animation: none; opacity: 1; }
-  .name .fly { animation: none; opacity: 1; }
-  .portrait img { transition: none; transform: none; }
-  .bars { transition: none; transform: none; }
-  .tag:hover { transform: none; }
-  .rule { animation: none; transform: scaleX(1); }
-  .tag { transition: none; }
-  .tag:hover, a.tag:focus-visible { transform: none; }
+
+  /* Show the entire 16:9 Art Nouveau water canopy uncut from edge to edge
+     across the top, melting seamlessly into the sunlit Aqua Splash depths below. */
+  .world-art {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center top;
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    animation: none;
+  }
+
+  .stage {
+    padding: 1.15rem;
+    padding-top: min(54vw, 240px);
+    padding-bottom: 3.5rem;
+    justify-content: flex-start;
+  }
+
+  .vessel {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    border-radius: 26px;
+    padding: 1.5rem 1.25rem 1.4rem;
+    gap: 1.1rem;
+  }
+
+  .content {
+    width: 100%;
+  }
+
+  .bio .phrase {
+    white-space: normal;
+  }
+
+  .title-row {
+    justify-content: center;
+  }
+
+  .links {
+    justify-content: center;
+  }
+}
+
+/* --- Reduced Motion ------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .world-art,
+  .vessel {
+    animation: none;
+  }
+  .world,
+  .portrait,
+  .pebble,
+  .stage {
+    transition: none;
+  }
 }

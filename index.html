@@ -3,27 +3,31 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="description" content="Murdho Savila. Ruby on Rails. Hotwire. PostgreSQL. Software engineer in Helsinki, Finland."/>
-  <meta name="theme-color" content="#010102"/>
+  <meta name="description" content="Murdho Savila — VP of Engineering at Good2Know. Ruby on Rails, Hotwire, PostgreSQL. Helsinki, Finland."/>
+  <meta name="theme-color" content="#85CED1"/>
   <title>murdho.com</title>
 
   <meta property="og:type" content="profile"/>
   <meta property="og:title" content="murdho.com"/>
-  <meta property="og:description" content="Ruby on Rails. Hotwire. PostgreSQL. Software engineer in Helsinki, Finland."/>
+  <meta property="og:description" content="VP of Engineering at Good2Know. Ruby on Rails, Hotwire, PostgreSQL. Helsinki, Finland."/>
   <meta property="og:url" content="https://murdho.com/"/>
-  <meta property="og:image" content="https://murdho.com/static/murdho.png"/>
-  <meta property="og:image:width" content="627"/>
-  <meta property="og:image:height" content="627"/>
+  <meta property="og:image" content="https://murdho.com/static/world.jpg"/>
+  <meta property="og:image:width" content="1920"/>
+  <meta property="og:image:height" content="1080"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:site" content="@murdho"/>
 
   <link href="/static/favicon-32x32.png?v=202608251956" rel="icon" sizes="32x32" type="image/png"/>
   <link href="/static/favicon-16x16.png?v=202608251956" rel="icon" sizes="16x16" type="image/png"/>
   <link href="/static/apple-touch-icon.png?v=202608251956" rel="apple-touch-icon" sizes="180x180"/>
-  <link rel="preload" as="image" href="/static/murdho.webp" type="image/webp"/>
-  <!-- bump v to the current UTC timestamp whenever style.css changes: Pages
-       caches for 10 min, so without it a visitor can get new HTML on old CSS -->
-  <link href="/static/style.css?v=202608251956" rel="stylesheet"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet"/>
+
+  <link rel="preload" as="image" href="/static/world.jpg" type="image/jpeg"/>
+  <link rel="preload" as="image" href="/static/murdho.jpg" type="image/jpeg"/>
+  <link href="/static/style.css?v=202612110850" rel="stylesheet"/>
 
   <script type="application/ld+json">
   {
@@ -36,9 +40,9 @@
         "givenName": "Murdho",
         "familyName": "Savila",
         "url": "https://murdho.com/",
-        "image": "https://murdho.com/static/murdho.png",
-        "description": "Software engineer in Helsinki, Finland. Ruby on Rails, Hotwire, PostgreSQL.",
-        "jobTitle": "Software Engineer",
+        "image": "https://murdho.com/static/murdho.jpg",
+        "description": "VP of Engineering at Good2Know. Ruby on Rails, Hotwire, PostgreSQL. Helsinki, Finland.",
+        "jobTitle": "VP of Engineering",
         "email": "mailto:murdho@murdho.com",
         "worksFor": {
           "@type": "Organization",
@@ -48,29 +52,12 @@
         },
         "homeLocation": {
           "@type": "Place",
-          "name": "Helsinki, Finland",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Helsinki",
-            "addressCountry": "FI"
-          }
+          "name": "Helsinki, Finland"
         },
         "birthPlace": {
           "@type": "Place",
-          "name": "Tallinn, Estonia",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Tallinn",
-            "addressCountry": "EE"
-          }
+          "name": "Tallinn, Estonia"
         },
-        "knowsAbout": [
-          "Ruby on Rails",
-          "Ruby",
-          "Hotwire",
-          "PostgreSQL",
-          "Web development"
-        ],
         "sameAs": [
           "https://github.com/murdho",
           "https://www.linkedin.com/in/murdho",
@@ -78,23 +65,6 @@
           "https://x.com/murdho",
           "https://wa.me/murdho"
         ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://murdho.com/#website",
-        "url": "https://murdho.com/",
-        "name": "Murdho Savila",
-        "inLanguage": "en",
-        "publisher": { "@id": "https://murdho.com/#person" },
-        "about": { "@id": "https://murdho.com/#person" }
-      },
-      {
-        "@type": "ProfilePage",
-        "@id": "https://murdho.com/#webpage",
-        "url": "https://murdho.com/",
-        "name": "Murdho Savila",
-        "isPartOf": { "@id": "https://murdho.com/#website" },
-        "mainEntity": { "@id": "https://murdho.com/#person" }
       }
     ]
   }
@@ -102,276 +72,144 @@
 </head>
 <body>
 
-<div class="bars" id="bars" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
+<div class="world" id="world" aria-hidden="true">
+  <img class="world-art" src="/static/world.jpg" alt="" width="1920" height="1080" fetchpriority="high"/>
+  <div class="world-wash"></div>
+</div>
 
-<main class="wrap">
+<canvas id="water" aria-hidden="true"></canvas>
 
-  <header class="head">
-    <p class="eyebrow">yo, i am</p>
-    <h1 class="name" aria-label="Murdho Savila">
-      <span class="given"><span class="fly">Murdho</span></span>
-      <span class="family"><span class="fly">Savila</span></span>
-    </h1>
-    <div class="rule" aria-hidden="true"></div>
-  </header>
-
-  <figure class="portrait">
-    <div class="shot">
-      <picture>
-        <source srcset="/static/murdho.webp" type="image/webp"/>
-        <img src="/static/murdho.png" alt="Illustrated portrait of Murdho Savila drinking from a Ruby on Rails mug"
-             width="627" height="627" fetchpriority="high"/>
-      </picture>
-      <span class="glint" aria-hidden="true"></span>
-    </div>
-  </figure>
-
-  <dl class="rows">
-
-    <div class="row">
-      <dt>about</dt>
-      <dd>
-        <span class="tag h-flame">pretty weird fella</span>
-        <span class="tag h-gold">meow</span>
-      </dd>
+<main class="stage">
+  <article class="vessel">
+    <div class="portrait">
+      <div class="portrait-inner">
+        <img src="/static/murdho.jpg"
+             alt="Illustrated underwater portrait of Murdho Savila drinking from a Ruby on Rails mug"
+             width="800" height="800" fetchpriority="high"/>
+        <span class="glint" aria-hidden="true"></span>
+      </div>
     </div>
 
-    <div class="row">
-      <dt>living in</dt>
-      <dd>
-        <a class="tag h-amber" href="https://maps.app.goo.gl/yWqGmNe7hLuCdaMM9" target="_blank" rel="noopener">helsinki</a>
-        <a class="tag h-gold" href="https://maps.app.goo.gl/aT9EsgGa4BCErzeh7" target="_blank" rel="noopener">finland</a>
-      </dd>
+    <div class="content">
+      <div class="title-row">
+        <h1 class="display-name">Murdho Savila</h1>
+        <span class="location">helsinki · via tallinn</span>
+      </div>
+
+      <p class="bio">
+        <span class="phrase">vp of engineering at <a href="https://good2know.co" target="_blank" rel="noopener">good2know</a></span>
+        <span class="dot">·</span>
+        <span class="phrase">rails is my middle name</span>
+        <span class="dot">·</span>
+        <span class="phrase">pretty weird fella</span>
+        <span class="dot">·</span>
+        <button type="button" id="meow">meow</button>
+      </p>
+
+      <nav class="links" aria-label="Links and contact">
+        <a class="pebble p-aqua" href="https://github.com/murdho" target="_blank" rel="noopener">github</a>
+        <a class="pebble p-seafoam" href="https://www.linkedin.com/in/murdho" target="_blank" rel="noopener">linkedin</a>
+        <a class="pebble p-lavender" href="https://x.com/murdho" target="_blank" rel="noopener">x</a>
+        <a class="pebble p-peach" href="https://instagram.com/prettyweirdfella" target="_blank" rel="noopener">instagram</a>
+        <a class="pebble p-sun" href="https://wa.me/murdho" target="_blank" rel="noopener">whatsapp</a>
+        <button type="button" class="pebble p-petal" id="copy-email">murdho@murdho.com</button>
+      </nav>
     </div>
-
-    <div class="row">
-      <dt>first appeared in</dt>
-      <dd>
-        <a class="tag h-flame" href="https://maps.app.goo.gl/3Lsj6xPLmbdJkhek9" target="_blank" rel="noopener">tallinn</a>
-        <a class="tag h-red" href="https://maps.app.goo.gl/wR3WWCrUBNxgQvaL9" target="_blank" rel="noopener">estonia</a>
-      </dd>
-    </div>
-
-    <div class="row">
-      <dt>favorite tools</dt>
-      <dd>
-        <a class="tag h-red" href="https://rubyonrails.org/" target="_blank" rel="noopener">ruby on rails</a>
-        <a class="tag h-flame" href="https://hotwired.dev/" target="_blank" rel="noopener">hotwire</a>
-        <a class="tag h-amber" href="https://www.postgresql.org/" target="_blank" rel="noopener">postgresql</a>
-      </dd>
-    </div>
-
-    <div class="row">
-      <dt>links</dt>
-      <dd>
-        <a class="tag h-gold" href="https://github.com/murdho" target="_blank" rel="noopener">github</a>
-        <a class="tag h-amber" href="https://www.linkedin.com/in/murdho" target="_blank" rel="noopener">linkedin</a>
-        <a class="tag h-skin" href="https://x.com/murdho" target="_blank" rel="noopener">x</a>
-        <a class="tag h-flame" href="https://instagram.com/prettyweirdfella" target="_blank" rel="noopener">instagram</a>
-      </dd>
-    </div>
-
-    <div class="row">
-      <dt>contact</dt>
-      <dd>
-        <span class="tag h-ember">murdho</span>
-        <span class="tag h-skin">@</span>
-        <span class="tag h-amber">murdho.com</span>
-        <a class="tag h-amber" href="https://wa.me/murdho" target="_blank" rel="noopener">whatsapp</a>
-      </dd>
-    </div>
-
-  </dl>
-
+  </article>
 </main>
 
+<button type="button" class="gaze-btn" id="gaze-btn" aria-pressed="false" aria-label="Hide card to view the water">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="7"/>
+    <circle cx="12" cy="12" r="2.2"/>
+  </svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-  // The portrait's backdrop is a field of red data bars. The page paints the
-  // same field behind everything so the portrait has no edge to give it away.
-  (function () {
-    var layer = document.getElementById('bars');
-    if (!layer) return;
+(function () {
+  var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FINE = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    var seed = 20260825;
-    function rnd() {
-      seed = (seed * 1664525 + 1013904223) % 4294967296;
-      return seed / 4294967296;
-    }
+  /* --- Toast --------------------------------------------------------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function whisper(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1900);
+  }
 
-    var cols = 88, out = '';
-    for (var c = 0; c < cols; c++) {
-      var x = (c / cols) * 100 + rnd() * 0.4;
-      var w = 0.10 + rnd() * 0.34;
-      var y = rnd() * 100;
-      var n = 3 + Math.floor(rnd() * 8);
-      for (var i = 0; i < n; i++) {
-        var h = 0.5 + rnd() * 6;
-        y = (y + h + 2 + rnd() * 13) % 100;
-        // a few bright filaments, the rest banked well down
-        var hot = rnd() > 0.9;
-        out += '<rect x="' + x.toFixed(2) + '" y="' + y.toFixed(2) +
-               '" width="' + w.toFixed(2) + '" height="' + h.toFixed(2) +
-               '" fill="' + (hot ? '#fc0000' : '#cf0101') +
-               '"' + (hot ? ' class="hot"' : '') +
-               ' style="--o:' + ((hot ? 0.55 : 0.08) + rnd() * 0.38).toFixed(2) +
-               (hot ? ';animation-delay:' + (rnd() * 14).toFixed(1) + 's' : '') + '"/>';
+  /* --- Water-gaze toggle --------------------------------------------- */
+  var gazeBtn = document.getElementById('gaze-btn');
+  function setGaze(on) {
+    document.body.classList.toggle('is-gazing', on);
+    if (gazeBtn) gazeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  if (gazeBtn) {
+    gazeBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setGaze(!document.body.classList.contains('is-gazing'));
+    });
+  }
+
+  /* --- Email copy & meow --------------------------------------------- */
+  var emailBtn = document.getElementById('copy-email');
+  if (emailBtn) {
+    emailBtn.addEventListener('click', function (e) {
+      dropRipple(e.clientX, e.clientY, 1.0);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('murdho@murdho.com').then(function () {
+          whisper('copied murdho@murdho.com');
+        }).catch(function () { whisper('murdho@murdho.com'); });
+      } else {
+        whisper('murdho@murdho.com');
       }
-    }
+    });
+  }
 
-    layer.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none">' + out + '</svg>';
-  })();
+  var meowBtn = document.getElementById('meow');
+  if (meowBtn) {
+    var notes = ['meow.', 'mrrp~', 'purr.'];
+    var nIdx = 0;
+    meowBtn.addEventListener('click', function (e) {
+      dropRipple(e.clientX, e.clientY, 1.15);
+      spawnBubbles(e.clientX, e.clientY, 7);
+      whisper(notes[nIdx++ % notes.length]);
+    });
+  }
 
-  // Badges and the name borrow the filaments' failing-tube stutter. Rather
-  // than a CSS loop — which locks each element to one shape on a fixed
-  // period — every blink picks its own pattern, length and next interval,
-  // so the page never settles into a rhythm you can anticipate.
+  /* --- Eye catchlight glint ------------------------------------------ */
   (function () {
-    if (window.matchMedia &&
-        matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    var seed = 987654321;
-    function rnd() {
-      seed = (seed * 1664525 + 1013904223) % 4294967296;
-      return seed / 4294967296;
-    }
-
-    var SHAPES = ['bkA', 'bkB', 'bkC', 'bkD'];
-
-    // minDur/spanDur set how laboured the sign is. The name carries the
-    // slowest range — at display size a quick stutter reads as a glitch
-    // rather than a tube struggling to light.
-    function fire(el, shape, dur) {
-      el.style.setProperty('--bdur', dur.toFixed(0) + 'ms');
-      el.classList.add('blinking', shape);
-      setTimeout(function () {
-        el.classList.remove('blinking', shape);
-      }, dur + 60);
-    }
-
-    function schedule(el, wait, cfg) {
-      setTimeout(function () {
-        // never glitch under the cursor; it reads as a bug mid-click
-        if (el.matches(':hover')) return schedule(el, 900 + rnd() * 1600, cfg);
-
-        var shape = SHAPES[(rnd() * SHAPES.length) | 0];
-        var dur = cfg.minDur + rnd() * cfg.spanDur;
-        fire(el, shape, dur);
-
-        // a failing sign takes its neighbour with it often enough that
-        // letters going strictly one at a time would read as too tidy
-        if (cfg.spread && rnd() < 0.28 && el.nextElementSibling) {
-          fire(el.nextElementSibling, shape, dur * (0.8 + rnd() * 0.4));
-        }
-
-        setTimeout(function () {
-          // now and then it fails again right after catching
-          schedule(el,
-            rnd() < 0.14 ? 380 + rnd() * 900
-                         : cfg.minGap + rnd() * cfg.spanGap, cfg);
-        }, dur + 60);
-      }, wait);
-    }
-
-    var TAGS = { minDur: 700, spanDur: 1050, minGap: 5200, spanGap: 21000 };
-    var LTRS = { minDur: 950, spanDur: 1150, minGap: 15000, spanGap: 30000,
-                 spread: true };
-
-    // opening blinks land in the first seconds so the page shows its hand
-    [].forEach.call(document.querySelectorAll('.tag'), function (el, i) {
-      schedule(el, i < 5 ? 500 + i * 780 + rnd() * 420 : 1500 + rnd() * 17000,
-               TAGS);
-    });
-
-    // every letter becomes its own tube, so they fail one at a time instead
-    // of the whole word going dark together
-    function letters(fly) {
-      var text = fly.textContent;
-      fly.textContent = '';
-      return [].map.call(text, function (ch) {
-        var l = document.createElement('span');
-        l.className = 'ltr';
-        l.textContent = ch;
-        fly.appendChild(l);
-        return l;
-      });
-    }
-
-    // Nudge each word's period and starting point per load, so the two are
-    // never at the same offset twice and the pair never settles into a
-    // recognisable beat. A negative delay starts it already mid-arc.
-    [].forEach.call(document.querySelectorAll('.name > span'), function (word) {
-      var base = parseFloat(getComputedStyle(word).getPropertyValue('--sway')) || 7.2;
-      // Math.random, not the seeded rnd() the bar field uses — that seed is
-      // fixed on purpose so the backdrop is identical every load, which is
-      // exactly what this should not be.
-      var dur = base * (0.88 + Math.random() * 0.24);
-      word.style.setProperty('--sway', dur.toFixed(2) + 's');
-      word.style.setProperty('--sway-delay', (-Math.random() * dur).toFixed(2) + 's');
-    });
-
-    // No waiting on the entrance any more: the sway lives on the word and
-    // the fly-in on .fly inside it, so nothing has to be handed over.
-    [].forEach.call(document.querySelectorAll('.name .fly'), function (fly, w) {
-      letters(fly).forEach(function (l, i) {
-        schedule(l, 1800 + w * 900 + i * 520 + rnd() * 2400, LTRS);
-      });
-    });
-  })();
-
-  // An occasional catchlight in his eye. Rare and quick, so it reads as a
-  // glint you half-caught rather than a decoration that pulses.
-  (function () {
-    if (window.matchMedia &&
-        matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
+    if (REDUCED) return;
     var glint = document.querySelector('.glint');
     if (!glint) return;
-
     function twinkle() {
-      var dur = 700 + Math.random() * 500;
+      var dur = 750 + Math.random() * 500;
       glint.style.setProperty('--gdur', dur.toFixed(0) + 'ms');
       glint.classList.add('flash');
       setTimeout(function () {
         glint.classList.remove('flash');
-        setTimeout(twinkle, 3200 + Math.random() * 7000);
-      }, dur + 50);
+        setTimeout(twinkle, 3600 + Math.random() * 7200);
+      }, dur + 60);
     }
-
-    setTimeout(twinkle, 1800 + Math.random() * 2200);
+    setTimeout(twinkle, 1800 + Math.random() * 2000);
   })();
 
-  // One pointer drives the whole depth stack: the portrait turns to face it
-  // while the bar field slides the other way, which is what sells the gap
-  // between them as distance rather than decoration.
+  /* --- Subtle underwater parallax ------------------------------------ */
   (function () {
-    if (!window.matchMedia) return;
-    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    var img = document.querySelector('.portrait .shot');
-    var bars = document.getElementById('bars');
-    var x = 0, y = 0, queued = false;
-
+    if (!FINE || REDUCED) return;
+    var world = document.getElementById('world');
+    if (!world) return;
+    var x = 0.5, y = 0.5, queued = false;
     function paint() {
       queued = false;
-
-      if (img) {
-        // leans away from the pointer and turns to face it
-        img.style.setProperty('--px', ((0.5 - x) * 18).toFixed(1) + 'px');
-        img.style.setProperty('--py', ((0.5 - y) * 12).toFixed(1) + 'px');
-        img.style.setProperty('--ry', ((x - 0.5) * 11).toFixed(2) + 'deg');
-        img.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
-      }
-
-      // the field drifts with the pointer while the portrait drifts against
-      // it, which is what sells the gap between them as depth
-      if (bars) {
-        bars.style.setProperty('--bx', ((x - 0.5) * 26).toFixed(1) + 'px');
-        bars.style.setProperty('--by', ((y - 0.5) * 16).toFixed(1) + 'px');
-      }
+      world.style.setProperty('--wx', ((0.5 - x) * 16).toFixed(1) + 'px');
+      world.style.setProperty('--wy', ((0.5 - y) * 12).toFixed(1) + 'px');
     }
-
     addEventListener('pointermove', function (e) {
       x = e.clientX / innerWidth;
       y = e.clientY / innerHeight;
@@ -379,25 +217,165 @@
     }, { passive: true });
   })();
 
-  // Chrome buffers console output, so this is waiting whenever devtools opens
+  /* --- Physical Water Physics: Sunlit Ripples & Rising Micro-Bubbles - */
+  var dropRipple = function () {};
+  var spawnBubbles = function () {};
+
   (function () {
-    // same recipe as the badges on the page: text in the hue, a dark wash
-    // of it behind, and a lighter edge of the same
-    console.log(
-      '%c YOU are not in the sudoers file. This incident will be reported. ',
-      'color:#ff3b30;' +
-      'background:rgba(255,59,48,.15);' +
-      'border:1px solid rgba(255,59,48,.45);' +
-      'border-radius:3px;' +
-      // inline-block first, or the vertical margin is ignored the way it
-      // would be on any inline element
-      'display:inline-block;' +
-      'margin:14px 0;' +
-      'padding:10px 12px;' +
-      'font:400 14px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;' +
-      'letter-spacing:.02em;'
-    );
+    var canvas = document.getElementById('water');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var w = 0, h = 0, dpr = 1;
+    var ripples = [];
+    var bubbles = [];
+    var motes = [];
+    var lastMove = { x: -999, y: -999 };
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = innerWidth;
+      h = innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    addEventListener('resize', resize, { passive: true });
+
+    // Ambient sunlit plankton/light motes drifting lazily upward
+    for (var i = 0; i < 28; i++) {
+      motes.push({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.9 + Math.random() * 2.1,
+        vy: 0.00012 + Math.random() * 0.00024,
+        phase: Math.random() * Math.PI * 2,
+        a: 0.14 + Math.random() * 0.28
+      });
+    }
+
+    dropRipple = function (x, y, strength) {
+      if (REDUCED) return;
+      ripples.push({
+        x: x,
+        y: y,
+        r: 4,
+        maxR: Math.max(w, h) * 0.22 * (strength || 1),
+        speed: 2.6 + (strength || 1) * 1.1,
+        alpha: 0.48 * (strength || 1)
+      });
+      if (ripples.length > 14) ripples.shift();
+    };
+
+    spawnBubbles = function (x, y, count) {
+      if (REDUCED) return;
+      for (var i = 0; i < count; i++) {
+        bubbles.push({
+          x: x + (Math.random() - 0.5) * 32,
+          y: y + (Math.random() - 0.5) * 14,
+          r: 2 + Math.random() * 4.5,
+          vy: 0.7 + Math.random() * 1.1,
+          phase: Math.random() * Math.PI * 2,
+          life: 1
+        });
+      }
+    };
+
+    addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.gaze-btn')) return;
+      if (document.body.classList.contains('is-gazing')) {
+        setGaze(false);
+        dropRipple(e.clientX, e.clientY, 1.2);
+        return;
+      }
+      if (e.target.closest('a, button')) return;
+      dropRipple(e.clientX, e.clientY, 1.2);
+      spawnBubbles(e.clientX, e.clientY, 4);
+    }, { passive: true });
+
+    if (FINE && !REDUCED) {
+      addEventListener('pointermove', function (e) {
+        var dx = e.clientX - lastMove.x;
+        var dy = e.clientY - lastMove.y;
+        if (dx * dx + dy * dy > 4200) {
+          lastMove.x = e.clientX;
+          lastMove.y = e.clientY;
+          dropRipple(e.clientX, e.clientY, 0.36);
+        }
+      }, { passive: true });
+    }
+
+    function frame(t) {
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Floating sunlit dust motes in the water column
+      for (var i = 0; i < motes.length; i++) {
+        var m = motes[i];
+        m.y -= m.vy;
+        if (m.y < -0.02) { m.y = 1.02; m.x = Math.random(); }
+        var mx = m.x * w + Math.sin(t * 0.0005 + m.phase) * 14;
+        var my = m.y * h;
+        var shimmer = m.a * (0.65 + 0.35 * Math.sin(t * 0.0014 + m.phase));
+        ctx.fillStyle = 'rgba(255, 253, 245, ' + shimmer.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Rising pearlescent bubbles on splash
+      for (var b = bubbles.length - 1; b >= 0; b--) {
+        var bb = bubbles[b];
+        bb.y -= bb.vy;
+        bb.x += Math.sin(t * 0.006 + bb.phase) * 0.45;
+        bb.life -= 0.009;
+        if (bb.life <= 0) { bubbles.splice(b, 1); continue; }
+        ctx.strokeStyle = 'rgba(255, 255, 255, ' + (bb.life * 0.65).toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(bb.x, bb.y, bb.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // 3. Concentric sunlit water ripples
+      for (var j = ripples.length - 1; j >= 0; j--) {
+        var rp = ripples[j];
+        rp.r += rp.speed;
+        rp.speed *= 0.986;
+        var p = rp.r / rp.maxR;
+        if (p >= 1) { ripples.splice(j, 1); continue; }
+        var a = rp.alpha * (1 - p) * (1 - p);
+
+        ctx.strokeStyle = 'rgba(255, 254, 248, ' + a.toFixed(3) + ')';
+        ctx.lineWidth = 1.8 * (1 - p * 0.6);
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        if (rp.r > 20) {
+          ctx.strokeStyle = 'rgba(247, 223, 210, ' + (a * 0.5).toFixed(3) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r * 0.7, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      if (!REDUCED) requestAnimationFrame(frame);
+    }
+
+    if (!REDUCED) requestAnimationFrame(frame);
   })();
+
+  /* --- Console Easter egg -------------------------------------------- */
+  console.log(
+    '%c YOU are not in the sudoers file. This incident will be reported. ',
+    'color:#0C3640;background:#C8ECEE;border:1px solid #85CED1;border-radius:999px;' +
+    'display:inline-block;margin:14px 0;padding:8px 14px;' +
+    'font:400 13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;'
+  );
+})();
 </script>
 
 <!-- Cloudflare Web Analytics -->
