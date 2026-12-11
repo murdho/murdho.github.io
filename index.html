@@ -27,7 +27,7 @@
 
   <link rel="preload" as="image" href="/static/world.jpg" type="image/jpeg"/>
   <link rel="preload" as="image" href="/static/murdho.jpg" type="image/jpeg"/>
-  <link href="/static/style.css?v=202612111118" rel="stylesheet"/>
+  <link href="/static/style.css?v=202612111903" rel="stylesheet"/>
 
   <script type="application/ld+json">
   {
@@ -90,13 +90,11 @@
     </div>
 
     <div class="content">
-      <div class="title-row">
-        <h1 class="display-name">Murdho Savila</h1>
-        <span class="location">helsinki · via tallinn</span>
-      </div>
+      <h1 class="display-name">Murdho Savila</h1>
+      <p class="location">helsinki · via tallinn</p>
 
       <p class="bio">
-        pretty weird fella <span class="dot">·</span> <button type="button" id="meow">meow</button>
+        pretty weird fella <span class="dot">·</span> <button type="button" id="meow" class="meow-trigger">meow<span class="meow-badge" id="meow-badge" aria-hidden="true"></span></button>
       </p>
 
       <nav class="links" aria-label="Links and contact">
@@ -108,9 +106,7 @@
         </div>
         <div class="links-row">
           <a class="pebble p-sun" href="https://wa.me/murdho" target="_blank" rel="noopener">whatsapp</a>
-          <span class="email-chips" role="group" aria-label="Email address">
-            <button type="button" class="pebble p-petal chip-part" data-copy-email>murdho</button><button type="button" class="pebble p-aqua chip-part chip-at" data-copy-email aria-label="at">&#64;</button><button type="button" class="pebble p-petal chip-part" data-copy-email>murdho.com</button>
-          </span>
+          <button type="button" class="pebble p-petal" data-copy-email>murdho<span>&#64;</span>murdho.com</button>
         </div>
       </nav>
     </div>
@@ -156,12 +152,14 @@
   })();
 
   var meowBtn = document.getElementById('meow');
+  var meowBadge = document.getElementById('meow-badge');
   var meowsLayer = document.getElementById('meows');
   var vesselEl = document.querySelector('.vessel');
-  if (meowBtn && meowsLayer) {
+  if (meowsLayer) {
     var notes = ['meow.', 'mrrp~', 'purr.', 'mew.', 'prrr~', 'miau.', 'mjau~', 'nya~', 'meow~', 'purrr.', 'prrt~'];
     var tints = ['var(--p-aqua)', 'var(--p-seafoam)', 'var(--p-peach)', 'var(--p-sun)', 'var(--p-lavender)', 'var(--p-petal)'];
     var lastNote = -1;
+    var meowClicks = 0;
 
     function pickSpot() {
       var padX = Math.min(84, innerWidth * 0.14);
@@ -178,7 +176,7 @@
       return { x: x, y: y };
     }
 
-    meowBtn.addEventListener('click', function () {
+    function spawnMeow() {
       var idx = Math.floor(Math.random() * notes.length);
       if (idx === lastNote) idx = (idx + 1) % notes.length;
       lastNote = idx;
@@ -203,7 +201,36 @@
       setTimeout(function () {
         if (pop.parentNode) pop.parentNode.removeChild(pop);
       }, dur + 80);
-    });
+    }
+
+    if (meowBtn) {
+      meowBtn.addEventListener('click', function () {
+        meowClicks += 1;
+        if (meowBadge) {
+          meowBadge.textContent = String(meowClicks);
+          meowBadge.classList.add('is-visible');
+          meowBadge.classList.remove('is-pop');
+          void meowBadge.offsetWidth;
+          meowBadge.classList.add('is-pop');
+        }
+        spawnMeow();
+      });
+    }
+
+    // Gently float ambient meows across the pond every few seconds
+    if (!REDUCED) {
+      function scheduleAmbient() {
+        var wait = 3200 + Math.random() * 2800;
+        setTimeout(function () {
+          if (!document.hidden) spawnMeow();
+          scheduleAmbient();
+        }, wait);
+      }
+      setTimeout(function () {
+        if (!document.hidden) spawnMeow();
+        scheduleAmbient();
+      }, 2200);
+    }
   }
 
   /* --- Eye catchlight glint ------------------------------------------ */

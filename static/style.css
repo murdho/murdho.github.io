@@ -57,7 +57,7 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--depth-deep);
+  background: linear-gradient(to bottom, #b3cec5 0%, #83c2c4 22%, var(--depth-mid) 56%, var(--depth-deep) 100%);
   color: var(--ink);
   font-family: var(--mono);
   font-weight: 300;
@@ -137,26 +137,27 @@ body {
 .stage {
   position: relative;
   z-index: 2;
-  min-height: 100svh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  padding: clamp(1rem, 3vw, 2.25rem);
-  padding-bottom: clamp(1.75rem, 5.5vh, 3.75rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  padding-bottom: clamp(1.35rem, 4.2vh, 2.75rem);
 }
 
-/* --- Floating Sea-Glass Vessel ------------------------------------- */
+/* --- Floating Sea-Glass Vessel (unified centered layout) ----------- */
 
 .vessel {
   position: relative;
-  width: min(100%, 640px);
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  width: min(100%, 440px);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: clamp(1.25rem, 2.8vw, 2rem);
-  padding: clamp(1.15rem, 2.4vw, 1.55rem) clamp(1.35rem, 2.8vw, 2rem);
-  border-radius: 30px;
+  text-align: center;
+  gap: .95rem;
+  padding: 1.45rem 1.35rem 1.4rem;
+  border-radius: 28px;
   background: var(--glass);
   backdrop-filter: blur(20px) saturate(1.28);
   -webkit-backdrop-filter: blur(20px) saturate(1.28);
@@ -188,7 +189,7 @@ body {
 
 .portrait {
   position: relative;
-  width: clamp(104px, 14vw, 142px);
+  width: clamp(102px, 12vw, 122px);
   aspect-ratio: 1;
   flex: none;
   border-radius: 50%;
@@ -268,30 +269,26 @@ body {
 
 .content {
   position: relative;
+  width: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: .55rem;
-}
-
-.title-row {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: .35rem .85rem;
+  align-items: center;
+  gap: .45rem;
 }
 
 .display-name {
   margin: 0;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-size: clamp(2.05rem, 3.4vw, 2.5rem);
   line-height: 1;
   letter-spacing: -.01em;
   color: var(--ink);
 }
 
 .location {
+  margin: 0;
   font-family: var(--mono);
   font-size: .78rem;
   color: var(--ink-whisper);
@@ -299,11 +296,60 @@ body {
 }
 
 .bio {
-  margin: 0;
+  margin: .15rem 0 0;
   font-family: var(--mono);
-  font-size: clamp(.8rem, 1.05vw, .88rem);
+  font-size: .84rem;
   line-height: 1.6;
   color: var(--ink-soft);
+}
+
+.meow-trigger {
+  position: relative;
+  display: inline-block;
+}
+
+/* iOS-style Aqua Splash click counter badge perched top-right of meow */
+.meow-badge {
+  position: absolute;
+  top: -11px;
+  right: -17px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #85CED1 0%, #4FB4BA 100%);
+  color: #FFFFFF;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: .64rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 3px 10px rgba(24, 98, 108, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0);
+  transform-origin: center;
+  transition: opacity .2s ease, transform .3s cubic-bezier(.2, 1.5, .35, 1);
+}
+
+.meow-badge.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.meow-badge.is-pop {
+  animation: badgeBump .34s cubic-bezier(.2, 1.6, .35, 1);
+}
+
+@keyframes badgeBump {
+  0%   { transform: scale(.86); }
+  45%  { transform: scale(1.24); }
+  100% { transform: scale(1); }
 }
 
 .bio a,
@@ -340,33 +386,19 @@ body {
 /* --- Sun-Washed Pastel Sea-Glass Pebbles --------------------------- */
 
 .links {
-  margin-top: .35rem;
+  margin-top: .42rem;
   display: flex;
   flex-direction: column;
-  gap: .42rem;
+  align-items: center;
+  gap: .44rem;
 }
 
 .links-row {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: .38rem;
-}
-
-.email-chips {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-}
-
-.chip-part {
-  padding-left: .56rem;
-  padding-right: .56rem;
-}
-
-.chip-at {
-  padding-left: .44rem;
-  padding-right: .44rem;
+  gap: .4rem;
 }
 
 .pebble {
@@ -522,27 +554,27 @@ body {
     inset: 0 0 auto 0;
     width: 100%;
     height: 100lvh;
+    background: linear-gradient(to bottom, #b3cec5 0%, #83c2c4 22%, var(--depth-mid) 56%, var(--depth-deep) 100%);
     transform: none;
   }
 
-  /* Bleed the sunlit Art Nouveau water canopy all the way behind the iOS
-     status bar, melting seamlessly into the deeper lagoon tones behind the
-     bottom Safari toolbar with zero horizontal seams. */
+  /* Feather both the very top (where iOS 26 Safari status bar meets fixed y=0)
+     and the bottom so the Art Nouveau water canopy melts seamlessly into the
+     sunlit top tint and deeper lagoon tones behind the bottom Safari toolbar. */
   .world-art {
     width: 100%;
     height: auto;
     object-fit: contain;
     object-position: center top;
-    -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 66%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 66%, transparent 100%);
     animation: none;
   }
 
   .world-wash {
     background: linear-gradient(
       to bottom,
-      rgba(179, 206, 197, 0.16) 0%,
-      transparent 16%,
+      transparent 0%,
       transparent 52%,
       rgba(84, 142, 156, 0.45) 84%,
       var(--depth-deep) 100%
@@ -558,32 +590,9 @@ body {
   }
 
   .vessel {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    text-align: center;
     border-radius: 26px;
     padding: 1.5rem 1.15rem 1.4rem;
-    gap: 1.1rem;
-  }
-
-  .content {
-    width: 100%;
-  }
-
-  .bio .phrase {
-    white-space: normal;
-  }
-
-  .title-row {
-    justify-content: center;
-  }
-
-  .links {
-    align-items: center;
-  }
-
-  .links-row {
-    justify-content: center;
+    gap: 1.05rem;
   }
 }
 
