@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
   <meta name="description" content="Murdho Savila — Helsinki, Finland."/>
-  <meta name="theme-color" content="#85CED1"/>
+  <meta name="theme-color" content="#b3cec5"/>
   <title>murdho.com</title>
 
   <meta property="og:type" content="profile"/>
@@ -27,7 +27,7 @@
 
   <link rel="preload" as="image" href="/static/world.jpg" type="image/jpeg"/>
   <link rel="preload" as="image" href="/static/murdho.jpg" type="image/jpeg"/>
-  <link href="/static/style.css?v=202612110851" rel="stylesheet"/>
+  <link href="/static/style.css?v=202612111116" rel="stylesheet"/>
 
   <script type="application/ld+json">
   {
@@ -43,7 +43,6 @@
         "image": "https://murdho.com/static/murdho.jpg",
         "description": "VP of Engineering at Good2Know. Ruby on Rails, Hotwire, PostgreSQL. Helsinki, Finland.",
         "jobTitle": "VP of Engineering",
-        "email": "mailto:murdho@murdho.com",
         "worksFor": {
           "@type": "Organization",
           "@id": "https://good2know.co/#organization",
@@ -101,12 +100,18 @@
       </p>
 
       <nav class="links" aria-label="Links and contact">
-        <a class="pebble p-aqua" href="https://github.com/murdho" target="_blank" rel="noopener">github</a>
-        <a class="pebble p-seafoam" href="https://www.linkedin.com/in/murdho" target="_blank" rel="noopener">linkedin</a>
-        <a class="pebble p-lavender" href="https://x.com/murdho" target="_blank" rel="noopener">x</a>
-        <a class="pebble p-peach" href="https://instagram.com/prettyweirdfella" target="_blank" rel="noopener">instagram</a>
-        <a class="pebble p-sun" href="https://wa.me/murdho" target="_blank" rel="noopener">whatsapp</a>
-        <button type="button" class="pebble p-petal" id="copy-email">murdho@murdho.com</button>
+        <div class="links-row">
+          <a class="pebble p-aqua" href="https://github.com/murdho" target="_blank" rel="noopener">github</a>
+          <a class="pebble p-seafoam" href="https://www.linkedin.com/in/murdho" target="_blank" rel="noopener">linkedin</a>
+          <a class="pebble p-lavender" href="https://x.com/murdho" target="_blank" rel="noopener">x</a>
+          <a class="pebble p-peach" href="https://instagram.com/prettyweirdfella" target="_blank" rel="noopener">instagram</a>
+        </div>
+        <div class="links-row">
+          <a class="pebble p-sun" href="https://wa.me/murdho" target="_blank" rel="noopener">whatsapp</a>
+          <span class="email-chips" role="group" aria-label="Email address">
+            <button type="button" class="pebble p-petal chip-part" data-copy-email>murdho</button><button type="button" class="pebble p-aqua chip-part chip-at" data-copy-email aria-label="at">&#64;</button><button type="button" class="pebble p-petal chip-part" data-copy-email>murdho.com</button>
+          </span>
+        </div>
       </nav>
     </div>
   </article>
@@ -132,19 +137,23 @@
   }
 
   /* --- Email copy & multi-meow water whispers ------------------------ */
-  var emailBtn = document.getElementById('copy-email');
-  if (emailBtn) {
-    emailBtn.addEventListener('click', function (e) {
-      dropRipple(e.clientX, e.clientY, 1.0);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText('murdho@murdho.com').then(function () {
-          whisper('copied murdho@murdho.com');
-        }).catch(function () { whisper('murdho@murdho.com'); });
-      } else {
-        whisper('murdho@murdho.com');
-      }
+  (function () {
+    var parts = ['murdho', 'murdho.com'];
+    function addr() { return parts[0] + String.fromCharCode(64) + parts[1]; }
+    [].forEach.call(document.querySelectorAll('[data-copy-email]'), function (btn) {
+      btn.addEventListener('click', function (e) {
+        var email = addr();
+        dropRipple(e.clientX, e.clientY, 1.0);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () {
+            whisper('copied ' + email);
+          }).catch(function () { whisper(email); });
+        } else {
+          whisper(email);
+        }
+      });
     });
-  }
+  })();
 
   var meowBtn = document.getElementById('meow');
   var meowsLayer = document.getElementById('meows');

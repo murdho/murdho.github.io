@@ -51,15 +51,13 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  background: var(--depth-mid);
+  background: var(--depth-deep);
 }
 
 body {
   margin: 0;
-  min-height: 100svh;
-  background:
-    radial-gradient(ellipse 110% 70% at 50% 100%, var(--depth-deep), transparent 72%),
-    linear-gradient(to bottom, var(--aqua) 0%, var(--depth-mid) 65%, var(--depth-deep) 100%);
+  min-height: 100dvh;
+  background: var(--depth-deep);
   color: var(--ink);
   font-family: var(--mono);
   font-weight: 300;
@@ -97,6 +95,7 @@ body {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  background: linear-gradient(to bottom, #92c5c4 0%, var(--depth-mid) 56%, var(--depth-deep) 100%);
   transform: translate3d(var(--wx, 0px), var(--wy, 0px), 0);
   transition: transform 1.2s cubic-bezier(.18, .72, .26, 1);
 }
@@ -343,8 +342,31 @@ body {
 .links {
   margin-top: .35rem;
   display: flex;
+  flex-direction: column;
+  gap: .42rem;
+}
+
+.links-row {
+  display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: .38rem;
+}
+
+.email-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.chip-part {
+  padding-left: .56rem;
+  padding-right: .56rem;
+}
+
+.chip-at {
+  padding-left: .44rem;
+  padding-right: .44rem;
 }
 
 .pebble {
@@ -497,26 +519,41 @@ body {
 
 @media (max-width: 760px) {
   .world {
-    inset: 0;
+    inset: 0 0 auto 0;
+    width: 100%;
+    height: 100lvh;
     transform: none;
   }
 
-  /* Show the entire 16:9 Art Nouveau water canopy uncut from edge to edge
-     across the top, melting seamlessly into the sunlit Aqua Splash depths below. */
+  /* Bleed the sunlit Art Nouveau water canopy all the way behind the iOS
+     status bar, melting seamlessly into the deeper lagoon tones behind the
+     bottom Safari toolbar with zero horizontal seams. */
   .world-art {
     width: 100%;
     height: auto;
     object-fit: contain;
     object-position: center top;
-    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
     animation: none;
   }
 
+  .world-wash {
+    background: linear-gradient(
+      to bottom,
+      rgba(179, 206, 197, 0.16) 0%,
+      transparent 16%,
+      transparent 52%,
+      rgba(84, 142, 156, 0.45) 84%,
+      var(--depth-deep) 100%
+    );
+  }
+
   .stage {
+    min-height: 100dvh;
     padding: 1.15rem;
-    padding-top: min(54vw, 240px);
-    padding-bottom: 3.5rem;
+    padding-top: calc(env(safe-area-inset-top, 0px) + min(52vw, 224px));
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 2.25rem);
     justify-content: flex-start;
   }
 
@@ -525,7 +562,7 @@ body {
     justify-items: center;
     text-align: center;
     border-radius: 26px;
-    padding: 1.5rem 1.25rem 1.4rem;
+    padding: 1.5rem 1.15rem 1.4rem;
     gap: 1.1rem;
   }
 
@@ -542,6 +579,10 @@ body {
   }
 
   .links {
+    align-items: center;
+  }
+
+  .links-row {
     justify-content: center;
   }
 }
