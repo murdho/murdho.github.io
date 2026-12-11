@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="description" content="Murdho Savila — VP of Engineering at Good2Know. Ruby on Rails, Hotwire, PostgreSQL. Helsinki, Finland."/>
+  <meta name="description" content="Murdho Savila — Helsinki, Finland."/>
   <meta name="theme-color" content="#85CED1"/>
   <title>murdho.com</title>
 
   <meta property="og:type" content="profile"/>
   <meta property="og:title" content="murdho.com"/>
-  <meta property="og:description" content="VP of Engineering at Good2Know. Ruby on Rails, Hotwire, PostgreSQL. Helsinki, Finland."/>
+  <meta property="og:description" content="Pretty weird fella. Helsinki, Finland."/>
   <meta property="og:url" content="https://murdho.com/"/>
   <meta property="og:image" content="https://murdho.com/static/world.jpg"/>
   <meta property="og:image:width" content="1920"/>
@@ -27,7 +27,7 @@
 
   <link rel="preload" as="image" href="/static/world.jpg" type="image/jpeg"/>
   <link rel="preload" as="image" href="/static/murdho.jpg" type="image/jpeg"/>
-  <link href="/static/style.css?v=202612110850" rel="stylesheet"/>
+  <link href="/static/style.css?v=202612110851" rel="stylesheet"/>
 
   <script type="application/ld+json">
   {
@@ -97,13 +97,7 @@
       </div>
 
       <p class="bio">
-        <span class="phrase">vp of engineering at <a href="https://good2know.co" target="_blank" rel="noopener">good2know</a></span>
-        <span class="dot">·</span>
-        <span class="phrase">rails is my middle name</span>
-        <span class="dot">·</span>
-        <span class="phrase">pretty weird fella</span>
-        <span class="dot">·</span>
-        <button type="button" id="meow">meow</button>
+        pretty weird fella <span class="dot">·</span> <button type="button" id="meow">meow</button>
       </p>
 
       <nav class="links" aria-label="Links and contact">
@@ -118,13 +112,7 @@
   </article>
 </main>
 
-<button type="button" class="gaze-btn" id="gaze-btn" aria-pressed="false" aria-label="Hide card to view the water">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <circle cx="12" cy="12" r="7"/>
-    <circle cx="12" cy="12" r="2.2"/>
-  </svg>
-</button>
-
+<div class="meows" id="meows" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -143,20 +131,7 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1900);
   }
 
-  /* --- Water-gaze toggle --------------------------------------------- */
-  var gazeBtn = document.getElementById('gaze-btn');
-  function setGaze(on) {
-    document.body.classList.toggle('is-gazing', on);
-    if (gazeBtn) gazeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-  }
-  if (gazeBtn) {
-    gazeBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      setGaze(!document.body.classList.contains('is-gazing'));
-    });
-  }
-
-  /* --- Email copy & meow --------------------------------------------- */
+  /* --- Email copy & multi-meow water whispers ------------------------ */
   var emailBtn = document.getElementById('copy-email');
   if (emailBtn) {
     emailBtn.addEventListener('click', function (e) {
@@ -172,13 +147,53 @@
   }
 
   var meowBtn = document.getElementById('meow');
-  if (meowBtn) {
-    var notes = ['meow.', 'mrrp~', 'purr.'];
-    var nIdx = 0;
-    meowBtn.addEventListener('click', function (e) {
-      dropRipple(e.clientX, e.clientY, 1.15);
-      spawnBubbles(e.clientX, e.clientY, 7);
-      whisper(notes[nIdx++ % notes.length]);
+  var meowsLayer = document.getElementById('meows');
+  var vesselEl = document.querySelector('.vessel');
+  if (meowBtn && meowsLayer) {
+    var notes = ['meow.', 'mrrp~', 'purr.', 'mew.', 'prrr~', 'miau.', 'mjau~', 'nya~', 'meow~', 'purrr.', 'prrt~'];
+    var tints = ['var(--p-aqua)', 'var(--p-seafoam)', 'var(--p-peach)', 'var(--p-sun)', 'var(--p-lavender)', 'var(--p-petal)'];
+    var lastNote = -1;
+
+    function pickSpot() {
+      var padX = Math.min(84, innerWidth * 0.14);
+      var padY = 56;
+      var vr = vesselEl ? vesselEl.getBoundingClientRect() : null;
+      var x, y;
+      for (var tries = 0; tries < 12; tries++) {
+        x = padX + Math.random() * Math.max(40, innerWidth - padX * 2);
+        y = padY + Math.random() * Math.max(40, innerHeight - padY * 2);
+        if (!vr || x < vr.left - 24 || x > vr.right + 24 || y < vr.top - 24 || y > vr.bottom + 24) {
+          break;
+        }
+      }
+      return { x: x, y: y };
+    }
+
+    meowBtn.addEventListener('click', function () {
+      var idx = Math.floor(Math.random() * notes.length);
+      if (idx === lastNote) idx = (idx + 1) % notes.length;
+      lastNote = idx;
+
+      var spot = pickSpot();
+      var dur = 2100 + Math.floor(Math.random() * 900);
+      var rot = ((Math.random() - 0.5) * 9).toFixed(1) + 'deg';
+
+      var pop = document.createElement('span');
+      pop.className = 'meow-pop';
+      pop.textContent = notes[idx];
+      pop.style.left = spot.x.toFixed(1) + 'px';
+      pop.style.top = spot.y.toFixed(1) + 'px';
+      pop.style.setProperty('--m-tint', tints[Math.floor(Math.random() * tints.length)]);
+      pop.style.setProperty('--m-rot', rot);
+      pop.style.setProperty('--m-dur', dur + 'ms');
+      meowsLayer.appendChild(pop);
+
+      dropRipple(spot.x, spot.y, 1.05);
+      spawnBubbles(spot.x, spot.y, 4);
+
+      setTimeout(function () {
+        if (pop.parentNode) pop.parentNode.removeChild(pop);
+      }, dur + 80);
     });
   }
 
@@ -266,7 +281,7 @@
         speed: 2.6 + (strength || 1) * 1.1,
         alpha: 0.48 * (strength || 1)
       });
-      if (ripples.length > 14) ripples.shift();
+      if (ripples.length > 36) ripples.shift();
     };
 
     spawnBubbles = function (x, y, count) {
@@ -281,15 +296,10 @@
           life: 1
         });
       }
+      if (bubbles.length > 96) bubbles.splice(0, bubbles.length - 96);
     };
 
     addEventListener('pointerdown', function (e) {
-      if (e.target.closest('.gaze-btn')) return;
-      if (document.body.classList.contains('is-gazing')) {
-        setGaze(false);
-        dropRipple(e.clientX, e.clientY, 1.2);
-        return;
-      }
       if (e.target.closest('a, button')) return;
       dropRipple(e.clientX, e.clientY, 1.2);
       spawnBubbles(e.clientX, e.clientY, 4);
