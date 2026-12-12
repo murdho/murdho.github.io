@@ -34,7 +34,7 @@
 
   <link rel="preload" as="image" href="/static/world.jpg" type="image/jpeg"/>
   <link rel="preload" as="image" href="/static/murdho.jpg" type="image/jpeg"/>
-  <link href="/static/style.css?v=202612120844" rel="stylesheet"/>
+  <link href="/static/style.css?v=202612120942" rel="stylesheet"/>
 
   <script type="application/ld+json">
   {
@@ -97,7 +97,8 @@
 
 <main class="stage">
   <article class="vessel">
-    <span class="meow-badge" id="meow-badge" aria-live="polite"></span>
+    <button type="button" class="meow-badge" id="meow-badge" aria-live="polite" aria-expanded="false" aria-controls="milestone-tray" aria-label="Meow count — open secret numbers"></button>
+    <div class="milestone-tray" id="milestone-tray" role="group" aria-label="Special meow numbers" hidden></div>
     <div class="portrait">
       <div class="portrait-inner">
         <img src="/static/murdho.jpg"
@@ -171,13 +172,16 @@
 
   var meowBtn = document.getElementById('meow');
   var meowBadge = document.getElementById('meow-badge');
+  var milestoneTray = document.getElementById('milestone-tray');
   var meowsLayer = document.getElementById('meows');
   var vesselEl = document.querySelector('.vessel');
   if (meowsLayer) {
     var notes = ['meow.', 'mrrp~', 'purr.', 'mew.', 'prrr~', 'miau.', 'mjau~', 'nya~', 'meow~', 'purrr.', 'prrt~'];
     var tints = ['var(--p-aqua)', 'var(--p-seafoam)', 'var(--p-peach)', 'var(--p-sun)', 'var(--p-lavender)', 'var(--p-petal)'];
+    var SPECIALS = [7, 11, 27, 42, 67, 69, 100, 111, 222, 333, 420, 444, 555, 666, 777, 888, 999, 1111, 1337];
     var lastNote = -1;
     var meowClicks = 0;
+    var trayOpen = false;
 
     function pickSpot() {
       var padX = Math.min(84, innerWidth * 0.14);
@@ -394,33 +398,92 @@
       return false;
     }
 
-    if (meowBtn) {
-      meowBtn.addEventListener('click', function () {
-        meowClicks += 1;
-        if (meowBadge) {
-          meowBadge.textContent = String(meowClicks);
-          meowBadge.classList.add('is-visible');
-          meowBadge.classList.remove('is-pop');
-          void meowBadge.offsetWidth;
-          meowBadge.classList.add('is-pop');
-        }
-        if (!triggerMilestone(meowClicks)) {
-          spawnMeow();
-        }
+    function updateBadge(val) {
+      if (!meowBadge) return;
+      meowBadge.textContent = String(val);
+      meowBadge.classList.add('is-visible');
+      meowBadge.classList.remove('is-pop');
+      void meowBadge.offsetWidth;
+      meowBadge.classList.add('is-pop');
+    }
+
+    function countMeow(targetCount) {
+      meowClicks = typeof targetCount === 'number' ? targetCount : (meowClicks + 1);
+      updateBadge(meowClicks);
+      if (!triggerMilestone(meowClicks)) {
+        spawnMeow();
+      }
+    }
+
+    function setTrayOpen(open) {
+      if (!milestoneTray || !meowBadge) return;
+      trayOpen = open;
+      meowBadge.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        milestoneTray.hidden = false;
+        void milestoneTray.offsetWidth;
+        milestoneTray.classList.add('is-open');
+      } else {
+        milestoneTray.classList.remove('is-open');
+        setTimeout(function () {
+          if (!trayOpen) milestoneTray.hidden = true;
+        }, 280);
+      }
+    }
+
+    if (milestoneTray) {
+      SPECIALS.forEach(function (num, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'm-bubble' + (ANGELS[num] ? ' is-angel' : (num === 666 ? ' is-666' : ''));
+        b.textContent = String(num);
+        b.style.setProperty('--bi', i);
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setTrayOpen(false);
+          countMeow(num);
+        });
+        milestoneTray.appendChild(b);
       });
     }
 
-    // Gently float ambient meows across the pond every few seconds
+    if (meowBadge) {
+      meowBadge.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (meowClicks < 1) return;
+        dropRipple(e.clientX, e.clientY, 0.85);
+        setTrayOpen(!trayOpen);
+      });
+    }
+
+    addEventListener('pointerdown', function (e) {
+      if (trayOpen && !e.target.closest('.milestone-tray, .meow-badge')) {
+        setTrayOpen(false);
+      }
+    });
+
+    addEventListener('keydown', function (e) {
+      if (trayOpen && e.key === 'Escape') setTrayOpen(false);
+    });
+
+    if (meowBtn) {
+      meowBtn.addEventListener('click', function () {
+        if (trayOpen) setTrayOpen(false);
+        countMeow();
+      });
+    }
+
+    // Gently float ambient meows across the pond every few seconds (counting too)
     if (!REDUCED) {
       function scheduleAmbient() {
         var wait = 3200 + Math.random() * 2800;
         setTimeout(function () {
-          if (!document.hidden) spawnMeow();
+          if (!document.hidden) countMeow();
           scheduleAmbient();
         }, wait);
       }
       setTimeout(function () {
-        if (!document.hidden) spawnMeow();
+        if (!document.hidden) countMeow();
         scheduleAmbient();
       }, 2200);
     }

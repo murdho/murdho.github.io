@@ -310,7 +310,7 @@ body {
   position: absolute;
   top: -11px;
   right: -11px;
-  z-index: 4;
+  z-index: 6;
   min-width: 28px;
   height: 28px;
   padding: 0 8px;
@@ -330,20 +330,124 @@ body {
   box-shadow:
     0 6px 18px rgba(24, 98, 108, 0.34),
     0 1px 0 rgba(255, 255, 255, 0.45) inset;
+  cursor: pointer;
+  appearance: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
   pointer-events: none;
   opacity: 0;
   transform: scale(0);
   transform-origin: center;
-  transition: opacity .2s ease, transform .3s cubic-bezier(.2, 1.5, .35, 1);
+  transition: opacity .2s ease, transform .3s cubic-bezier(.2, 1.5, .35, 1), box-shadow .2s ease;
 }
 
 .meow-badge.is-visible {
+  pointer-events: auto;
   opacity: 1;
   transform: scale(1);
 }
 
+.meow-badge.is-visible:hover {
+  transform: scale(1.1);
+  box-shadow:
+    0 8px 22px rgba(24, 98, 108, 0.42),
+    0 0 16px rgba(133, 206, 209, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.6) inset;
+}
+
 .meow-badge.is-pop {
   animation: badgeBump .34s cubic-bezier(.2, 1.6, .35, 1);
+}
+
+/* Secret milestone bubble cloud blooming above the top-right badge */
+.milestone-tray {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  right: -6px;
+  z-index: 8;
+  width: min(326px, 100%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .36rem;
+  padding: .62rem .66rem;
+  border-radius: 22px;
+  background: rgba(244, 252, 251, 0.66);
+  backdrop-filter: blur(20px) saturate(1.28);
+  -webkit-backdrop-filter: blur(20px) saturate(1.28);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow:
+    0 18px 46px rgba(16, 68, 80, 0.22),
+    0 1px 10px rgba(255, 255, 255, 0.55) inset;
+  opacity: 0;
+  transform: translateY(10px) scale(.92);
+  transform-origin: bottom right;
+  pointer-events: none;
+  transition: opacity .24s ease, transform .34s cubic-bezier(.2, 1.35, .32, 1);
+}
+
+.milestone-tray.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.m-bubble {
+  min-width: 34px;
+  height: 27px;
+  padding: 0 9px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #9ADADE 0%, #63BFC5 100%);
+  color: #FFFFFF;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: .74rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 4px 12px rgba(24, 98, 108, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.45) inset;
+  cursor: pointer;
+  appearance: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+  transform: translateY(6px) scale(.72);
+  transition:
+    opacity .22s ease,
+    transform .32s cubic-bezier(.2, 1.5, .32, 1),
+    box-shadow .2s ease;
+  transition-delay: calc(var(--bi, 0) * 14ms);
+}
+
+.milestone-tray.is-open .m-bubble {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.m-bubble.is-angel {
+  background: linear-gradient(180deg, #f9f0c8 0%, #85CED1 100%);
+  color: var(--ink);
+}
+
+.m-bubble.is-666 {
+  background: linear-gradient(180deg, #f3c6cc 0%, #d48994 100%);
+  color: #FFFFFF;
+}
+
+.milestone-tray.is-open .m-bubble:hover,
+.milestone-tray.is-open .m-bubble:focus-visible {
+  transition-delay: 0ms;
+  transform: translateY(-2px) scale(1.1);
+  box-shadow:
+    0 8px 18px rgba(24, 98, 108, 0.32),
+    0 0 14px rgba(133, 206, 209, 0.65);
 }
 
 @keyframes badgeBump {
@@ -706,6 +810,12 @@ body {
     border-radius: 26px;
     padding: 1.5rem 1.15rem 1.4rem;
     gap: 1.05rem;
+  }
+
+  .milestone-tray {
+    right: 0;
+    width: 100%;
+    justify-content: center;
   }
 }
 
