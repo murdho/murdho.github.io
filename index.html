@@ -34,7 +34,7 @@
 
   <link rel="preload" as="image" href="/static/world.jpg" type="image/jpeg"/>
   <link rel="preload" as="image" href="/static/murdho.jpg" type="image/jpeg"/>
-  <link href="/static/style.css?v=202612120841" rel="stylesheet"/>
+  <link href="/static/style.css?v=202612120844" rel="stylesheet"/>
 
   <script type="application/ld+json">
   {
@@ -248,10 +248,61 @@
       }
     }
 
+    function haloRipples(count, strength) {
+      var vr = vesselEl ? vesselEl.getBoundingClientRect() : null;
+      var cx = vr ? vr.left + vr.width * 0.5 : innerWidth * 0.5;
+      var cy = vr ? vr.top + vr.height * 0.5 : innerHeight * 0.55;
+      var rx = vr ? Math.min(vr.width * 0.64, innerWidth * 0.42) : innerWidth * 0.25;
+      var ry = vr ? Math.min(vr.height * 0.64, innerHeight * 0.34) : innerHeight * 0.22;
+      for (var i = 0; i < count; i++) {
+        (function (k) {
+          var ang = (Math.PI * 2 * k) / count - Math.PI * 0.5;
+          var x = Math.max(36, Math.min(innerWidth - 36, cx + Math.cos(ang) * rx));
+          var y = Math.max(48, Math.min(innerHeight - 48, cy + Math.sin(ang) * ry));
+          setTimeout(function () {
+            dropRipple(x, y, strength || 1.35);
+            spawnBubbles(x, y, 5);
+          }, k * 110);
+        })(i);
+      }
+    }
+
+    var ANGELS = {
+      11:   ['11 · make a wish~',            '✦',                 'var(--p-sun)'],
+      111:  ['111 · new beginnings~',        '✦ aligned ✦',       'var(--p-sun)'],
+      222:  ['222 · right where you belong~','✦ in harmony ✦',    'var(--p-aqua)'],
+      333:  ['333 · creativity unlocked~',   '✦ magic ✦',         'var(--p-lavender)'],
+      444:  ['444 · protected & peaceful~',  '✦ safe harbor ✦',   'var(--p-seafoam)'],
+      555:  ['555 · waves of change~',       '✦ shift incoming ✦','var(--p-peach)'],
+      777:  ['777 · pure luck~',             '✦ jackpot meow ✦',  'var(--p-sun)'],
+      888:  ['888 · infinite abundance~',    '✦ ∞ ✦',             'var(--p-petal)'],
+      999:  ['999 · full circle~',           '✦ completion ✦',    'var(--p-lavender)'],
+      1111: ['1111 · make a big wish~',      '✦ portal open ✦',   'var(--p-sun)']
+    };
+
     function triggerMilestone(count) {
       var cx = innerWidth * 0.5;
       var vr = vesselEl ? vesselEl.getBoundingClientRect() : null;
       var aboveY = vr ? Math.max(76, vr.top - 48) : innerHeight * 0.35;
+
+      // Angel numbers: ethereal halo levitation + circular sunlit ripple ring
+      if (ANGELS[count]) {
+        var spec = ANGELS[count];
+        var grand = count === 1111 || count === 777;
+        flashClass(vesselEl, 'fx-angel', 2650);
+        flashClass(meowBadge, 'fx-angel', 2650);
+        var ag = document.querySelector('.glint');
+        if (ag && !REDUCED) {
+          ag.style.setProperty('--gdur', '950ms');
+          flashClass(ag, 'flash', 1000);
+        }
+        spawnMeow({ text: spec[0], x: cx, y: aboveY, rot: 0, tint: spec[2], special: true, dur: 3400, ripple: 1.65, bubbles: 10 });
+        setTimeout(function () {
+          spawnMeow({ text: spec[1], x: cx, y: Math.max(58, aboveY - 46), rot: 0, tint: 'var(--p-aqua)', special: true, dur: 3000, ripple: 1.35, bubbles: 6 });
+        }, 280);
+        haloRipples(grand ? 8 : 6, grand ? 1.55 : 1.35);
+        return true;
+      }
 
       // 6 -> 7 and 67: alternating "six-seven" seesaw bob + synced pair
       if (count === 7 || count === 67) {
