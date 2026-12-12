@@ -146,6 +146,7 @@ body {
   align-items: center;
   padding: clamp(1rem, 3vw, 2rem);
   padding-bottom: clamp(1.35rem, 4.2vh, 2.75rem);
+  animation: surfaceIn 1.05s cubic-bezier(.18, .86, .26, 1) .12s backwards;
 }
 
 /* --- Floating Sea-Glass Vessel (unified centered layout) ----------- */
@@ -168,7 +169,6 @@ body {
     0 24px 64px var(--glass-shadow),
     0 2px 14px rgba(255, 255, 255, 0.45) inset,
     0 -1px 0 rgba(84, 142, 156, 0.14) inset;
-  animation: surfaceIn 1.05s cubic-bezier(.18, .86, .26, 1) .12s backwards;
 }
 
 /* subtle sunlit sheen drifting along the top curve of the glass */
@@ -683,6 +683,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .world-art,
+  .stage,
   .vessel {
     animation: none;
   }
