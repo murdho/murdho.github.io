@@ -28,13 +28,34 @@
   <link href="/static/favicon-16x16.png?v=202608251956" rel="icon" sizes="16x16" type="image/png"/>
   <link href="/static/apple-touch-icon.png?v=202608251956" rel="apple-touch-icon" sizes="180x180"/>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet"/>
+  <script>
+    /* time-of-day pond light: runs before first paint so there is no flash */
+    (function () {
+      var root = document.documentElement;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      var THEME = { morning: '#b8d3ce', day: '#b3cec5', dusk: '#c4c7af', night: '#7a9a9b' };
+      function phase() {
+        var h = new Date().getHours();
+        if (h >= 5 && h < 10) return 'morning';
+        if (h >= 10 && h < 17) return 'day';
+        if (h >= 17 && h < 21) return 'dusk';
+        return 'night';
+      }
+      function apply() {
+        var t = phase();
+        if (root.getAttribute('data-tod') === t) return;
+        root.setAttribute('data-tod', t);
+        if (meta) meta.setAttribute('content', THEME[t]);
+      }
+      apply();
+      setInterval(apply, 60000);
+    })();
+  </script>
 
   <link rel="preload" as="image" href="/static/world.jpg" type="image/jpeg"/>
   <link rel="preload" as="image" href="/static/murdho.jpg" type="image/jpeg"/>
-  <link href="/static/style.css?v=202612120942" rel="stylesheet"/>
+  <link rel="preload" as="font" type="font/woff2" href="/static/fonts/CormorantGaramond-500-latin.woff2" crossorigin/>
+  <link href="/static/style.css?v=202612131237" rel="stylesheet"/>
 
   <script type="application/ld+json">
   {
@@ -97,7 +118,7 @@
 
 <main class="stage">
   <article class="vessel">
-    <button type="button" class="meow-badge" id="meow-badge" aria-live="polite" aria-expanded="false" aria-controls="milestone-tray" aria-label="Meow count — open secret numbers"></button>
+    <button type="button" class="meow-badge" id="meow-badge" aria-expanded="false" aria-controls="milestone-tray" aria-label="Meow count — open secret numbers"></button>
     <div class="milestone-tray" id="milestone-tray" role="group" aria-label="Special meow numbers" hidden></div>
     <div class="portrait">
       <div class="portrait-inner">

@@ -21,6 +21,42 @@
   src: url("/static/fonts/SpaceGrotesk-600.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/static/fonts/CormorantGaramond-500-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/static/fonts/CormorantGaramond-500-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/static/fonts/CormorantGaramond-500-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/static/fonts/CormorantGaramond-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   /* Core sunlit Aqua Splash & soft water-lily pastels */
   --aqua: #85CED1;
@@ -764,6 +800,56 @@ body {
   100% { opacity: 0;   transform: translate(-50%, -50%) scale(.1)  rotate(34deg); }
 }
 
+/* --- Time-of-day pond light ---------------------------------------
+   <html data-tod="morning|day|dusk|night"> is set by a tiny inline script
+   in <head> from the visitor's local hour. "day" is the baseline above and
+   overrides nothing. Everything else is just these few variables plus a
+   soft wash laid over the water; text colours stay dark on pale glass so
+   contrast never drops below the daytime look. */
+
+:root {
+  --tod-tint: transparent;
+}
+
+.world::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--tod-tint);
+  transition: background-color 2.4s ease;
+}
+
+.vessel {
+  transition: background-color 2.4s ease, border-color 2.4s ease;
+}
+
+/* morning: cool, crisp dew light */
+:root[data-tod="morning"] {
+  --tod-tint: rgba(214, 238, 255, 0.17);
+  --glass: rgba(240, 250, 255, 0.5);
+  --glass-edge: rgba(255, 255, 255, 0.8);
+  --glass-shadow: rgba(18, 74, 96, 0.19);
+}
+
+/* dusk: warm golden hour over the water and glass */
+:root[data-tod="dusk"] {
+  --tod-tint: rgba(255, 176, 96, 0.2);
+  --glass: rgba(255, 245, 232, 0.5);
+  --glass-edge: rgba(255, 244, 226, 0.8);
+  --glass-shadow: rgba(92, 58, 34, 0.22);
+}
+
+/* night: calm moonlit teal. The glass turns paler and denser so the dark
+   ink stays at least as legible as it is in daylight. */
+:root[data-tod="night"] {
+  --tod-tint: rgba(10, 48, 74, 0.36);
+  --glass: rgba(226, 242, 245, 0.72);
+  --glass-edge: rgba(226, 246, 250, 0.7);
+  --glass-shadow: rgba(4, 24, 36, 0.38);
+  --ink-whisper: #32636f;
+}
+
 /* --- Responsive: preserve full Art Nouveau canopy on tall phones --- */
 
 @media (max-width: 760px) {
@@ -831,6 +917,10 @@ body {
   .portrait,
   .pebble,
   .stage {
+    transition: none;
+  }
+  .world::after,
+  .vessel {
     transition: none;
   }
 }
