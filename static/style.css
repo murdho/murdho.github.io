@@ -1,9 +1,3 @@
-/* ---------------------------------------------------------------
-   murdho.com
-   A sunlit Aqua Splash underwater world — soft pastels, sea-glass
-   materiality, and nothing left to take away.
-   --------------------------------------------------------------- */
-
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;
@@ -58,433 +52,265 @@
 }
 
 :root {
-  /* Core sunlit Aqua Splash & soft water-lily pastels */
-  --aqua: #85CED1;
-  --depth-mid: #69A8B0;
-  --depth-deep: #548E9C;
-  --ink: #0C3640;
-  --ink-soft: #265663;
-  --ink-whisper: #3E6F7B;
-
-  /* Sun-washed pastel sea-glass accents (zero harsh reds/neons) */
-  --p-aqua: #C8ECEE;
-  --p-seafoam: #CBEAD9;
-  --p-peach: #F7DFD2;
-  --p-sun: #F7EECA;
-  --p-lavender: #DFDEF2;
-  --p-petal: #F3DCE4;
-
-  --glass: rgba(242, 251, 250, 0.46);
-  --glass-edge: rgba(255, 255, 255, 0.74);
-  --glass-shadow: rgba(16, 68, 80, 0.2);
-
-  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ink: #0c3640;
+  --cream: #fff7e2;
+  --gold: #ffce87;
+  --foam: #85eed2;
+  --coral: #ffae99;
+  --popup: #022e36ee;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --edge: clamp(20px, 4vw, 88px);
+  --rim: 1px solid #fff3d858;
+  --glass: #002830a8;
+  --tint: transparent;
 }
+
+:root[data-tod="morning"] { --tint: #b7f5eb10; }
+:root[data-tod="dusk"] { --tint: #ff893512; }
+:root[data-tod="night"] { --tint: #001b3b26; }
 
 *, *::before, *::after { box-sizing: border-box; }
-
-html {
-  -webkit-text-size-adjust: 100%;
-  background: var(--depth-deep);
-  touch-action: manipulation;
-}
+[hidden] { display: none !important; }
+html { background: #002d35; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  min-height: 100dvh;
-  background: linear-gradient(to bottom, #b3cec5 0%, #83c2c4 22%, var(--depth-mid) 56%, var(--depth-deep) 100%);
-  color: var(--ink);
-  font-family: var(--mono);
-  font-weight: 300;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: max(3.6svh, env(safe-area-inset-top)) max(var(--edge), env(safe-area-inset-right))
+           max(2.6svh, env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: var(--cream);
+  font: 300 clamp(14px, 1.1vw, 18px)/1.4 var(--mono);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  touch-action: manipulation;
+  isolation: isolate;
 }
 
-::selection {
-  background: var(--p-peach);
-  color: var(--ink);
-}
-
-:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+::selection { color: var(--ink); background: var(--gold); }
+button, a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  min-height: 44px;
   padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  color: inherit;
+  background: none;
+  border: none;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color .22s, background-color .22s, transform .22s;
 }
 
-/* --- Physical Water World Backdrop --------------------------------- */
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+svg:not([stroke-width]) { stroke-width: 1.7; }
+svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 
-.world {
+.solid { fill: currentColor; stroke: none; }
+:is(button,a):hover { color: var(--gold); }
+
+/* The glint is positioned relative to the painted image, including its crop. */
+.world, #water {
   position: fixed;
-  inset: -24px;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-  background: linear-gradient(to bottom, #92c5c4 0%, var(--depth-mid) 56%, var(--depth-deep) 100%);
-  transform: translate3d(var(--wx, 0px), var(--wy, 0px), 0);
-  transition: transform 1.2s cubic-bezier(.18, .72, .26, 1);
-}
-
-.world-art {
-  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 24%;
-  animation: waterBreath 22s ease-in-out infinite alternate;
-  will-change: transform;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
 }
 
-/* gentle atmospheric depth vignette so lower glass feels nestled in water */
-.world-wash {
+.scene {
+  position: absolute;
+  width: max(100%, 177.69vh);
+  aspect-ratio: 1672 / 941;
+  left: 50%;
+  top: 34%;
+  transform: translate(-50%, -34%) translate(var(--wx, 0), var(--wy, 0)) scale(1.02);
+  transition: transform 1.4s ease-out;
+}
+
+picture, .world-art { display: block; width: 100%; height: 100%; }
+#sunlight {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 80%;
+  mix-blend-mode: screen;
+}
+
+.world::after {
+  content: "";
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 85% 42% at 50% 100%, rgba(72, 134, 146, 0.42), transparent 74%),
-    linear-gradient(to bottom,
-      rgba(255, 255, 255, 0.04) 0%,
-      transparent 48%,
-      rgba(84, 142, 156, 0.24) 100%);
+    linear-gradient(#00181d66, transparent 19%, transparent 78%, #00161ad1),
+    linear-gradient(90deg, #001c2380, transparent 56%), var(--tint);
+  transition: background-color 2s, opacity .6s;
 }
 
-#water {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* --- Stage: let the Art Nouveau water canopy breathe unobstructed --- */
-
-.stage {
-  position: relative;
-  z-index: 2;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  padding: clamp(1rem, 3vw, 2rem);
-  padding-bottom: clamp(1.35rem, 4.2vh, 2.75rem);
-  animation: surfaceIn 1.05s cubic-bezier(.18, .86, .26, 1) .12s backwards;
-}
-
-/* --- Floating Sea-Glass Vessel (unified centered layout) ----------- */
-
-.vessel {
-  position: relative;
-  width: min(100%, 440px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: .95rem;
-  padding: 1.45rem 1.35rem 1.4rem;
-  border-radius: 28px;
-  background: var(--glass);
-  backdrop-filter: blur(20px) saturate(1.28);
-  -webkit-backdrop-filter: blur(20px) saturate(1.28);
-  border: 1px solid var(--glass-edge);
-  box-shadow:
-    0 24px 64px var(--glass-shadow),
-    0 2px 14px rgba(255, 255, 255, 0.45) inset,
-    0 -1px 0 rgba(84, 142, 156, 0.14) inset;
-}
-
-/* subtle sunlit sheen drifting along the top curve of the glass */
-.vessel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(
-    118deg,
-    rgba(255, 255, 255, 0.48) 0%,
-    rgba(255, 255, 255, 0.08) 34%,
-    transparent 62%,
-    rgba(247, 223, 210, 0.22) 100%
-  );
-}
-
-/* --- Portrait Medallion -------------------------------------------- */
-
-.portrait {
-  position: relative;
-  width: clamp(102px, 12vw, 122px);
-  aspect-ratio: 1;
-  flex: none;
-  border-radius: 50%;
-  padding: 5px;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.88),
-    rgba(199, 236, 238, 0.65) 52%,
-    rgba(247, 223, 210, 0.72)
-  );
-  box-shadow:
-    0 12px 30px rgba(18, 74, 86, 0.22),
-    0 0 0 1px rgba(255, 255, 255, 0.6);
-  transition: transform .5s cubic-bezier(.2, 1.25, .32, 1);
-}
-
-.portrait:hover {
-  transform: translateY(-3px) scale(1.03);
-}
-
-.portrait-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  overflow: hidden;
-  background: var(--aqua);
-}
-
-.portrait img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* gentle pastel sunlit harmonization */
-  filter: saturate(.92) brightness(1.03);
-}
-
-/* subtle eye catchlight carried forward from classic murdho.com */
 .glint {
   position: absolute;
-  left: 56.3%;
-  top: 48%;
-  width: 18px;
+  left: 74.2%;
+  top: 46%;
+  width: 1.6%;
   aspect-ratio: 1;
-  pointer-events: none;
   opacity: 0;
-  transform: translate(-50%, -50%) scale(.15);
-  background: radial-gradient(circle,
-    #ffffff 0%,
-    rgba(232, 253, 255, .9) 22%,
-    rgba(133, 206, 209, .35) 48%,
-    transparent 72%);
+  background: radial-gradient(circle, white 6%, #fff8cc94 20%, transparent 70%);
 }
 
-.glint::before,
-.glint::after {
+.glint::before, .glint::after {
   content: "";
   position: absolute;
-  background: linear-gradient(to right,
-    transparent, #ffffff 48%, #ffffff 52%, transparent);
+  inset: 47% 0;
+  background: linear-gradient(90deg, transparent, white, transparent);
 }
+.glint::after { transform: rotate(90deg); }
+.glint.flash { animation: glint var(--gdur) ease-out; }
 
-.glint::before { left: -20%; right: -20%; top: 47%; height: 6%; }
-.glint::after {
-  top: -20%;
-  bottom: -20%;
-  left: 47%;
-  width: 6%;
-  background: linear-gradient(to bottom,
-    transparent, #ffffff 48%, #ffffff 52%, transparent);
-}
-
-.glint.flash { animation: glint var(--gdur, 900ms) ease-out 1; }
-
-/* --- Distilled Content --------------------------------------------- */
-
-.content {
-  position: relative;
-  width: 100%;
-  min-width: 0;
+/* Controls */
+header, footer, .cat, .location, nav {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: .45rem;
 }
 
-.display-name {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(2.05rem, 3.4vw, 2.5rem);
-  line-height: 1;
-  letter-spacing: -.01em;
-  color: var(--ink);
-}
-
-.location {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: .78rem;
-  color: var(--ink-whisper);
-  letter-spacing: .04em;
-}
-
-.bio {
-  margin: .15rem 0 0;
-  font-family: var(--mono);
-  font-size: .84rem;
-  line-height: 1.6;
-  color: var(--ink-soft);
-}
-
-/* iOS-style Aqua Splash click counter badge perched top-right of the card */
+header { position: relative; z-index: 2; gap: .8rem; justify-content: end; }
+.cat { margin-right: auto; gap: 5px; text-shadow: 0 1px 5px #00282e; }
+#meow { text-shadow: inherit; }
+#meow svg { color: var(--gold); filter: drop-shadow(0 1px 4px #002628); }
+#meow:hover .eyes { transform-origin: center; transform: scaleY(.35); }
 .meow-badge {
-  position: absolute;
-  top: -11px;
-  right: -11px;
-  z-index: 6;
-  min-width: 28px;
-  height: 28px;
-  padding: 0 8px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(180deg, #85CED1 0%, #52B6BC 100%);
-  color: #FFFFFF;
-  font-family: var(--sans);
-  font-weight: 600;
-  font-size: .82rem;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-  border: 2px solid rgba(255, 255, 255, 0.94);
-  box-shadow:
-    0 6px 18px rgba(24, 98, 108, 0.34),
-    0 1px 0 rgba(255, 255, 255, 0.45) inset;
-  cursor: pointer;
-  appearance: none;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  -webkit-user-select: none;
-  pointer-events: none;
-  opacity: 0;
-  transform: scale(0);
-  transform-origin: center;
-  transition: opacity .2s ease, transform .3s cubic-bezier(.2, 1.5, .35, 1), box-shadow .2s ease;
+  position: relative;
+  min-height: 26px;
+  min-width: 26px;
+  padding: 0 7px;
+  border-radius: 30px;
+  margin-left: 4px;
+  font: 600 .82em 'Space Grotesk', sans-serif;
+  color: var(--gold);
+}
+.meow-badge::after { content: ""; position: absolute; inset: -9px -5px; }
+.meow-badge.is-pop { animation: badgeBump .34s; }
+
+.meow-badge, .milestone-tray {
+  background: var(--glass);
+  border: var(--rim);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
 }
 
-.meow-badge.is-visible {
-  pointer-events: auto;
-  opacity: 1;
-  transform: scale(1);
+.sound {
+  white-space: nowrap;
+  padding: 0 14px;
+  text-shadow: 0 1px 3px #00181e, 0 0 7px #00181e;
 }
+.sound svg, .view svg { filter: drop-shadow(0 1px 3px #00181e); }
+.sound svg, .sound[aria-pressed=true], .location svg { color: var(--gold); }
+.view { width: 44px; margin-right: -11px; }
+.view .restore, .quiet .expand { display: none; }
+.quiet .restore { display: block; }
+.sound[aria-pressed=false] .pause,
+.sound[aria-pressed=true] .play { display: none; }
 
-.meow-badge.is-visible:hover {
-  transform: scale(1.1);
-  box-shadow:
-    0 8px 22px rgba(24, 98, 108, 0.42),
-    0 0 16px rgba(133, 206, 209, 0.65),
-    0 1px 0 rgba(255, 255, 255, 0.6) inset;
-}
-
-.meow-badge.is-pop {
-  animation: badgeBump .34s cubic-bezier(.2, 1.6, .35, 1);
-}
-
-/* Secret milestone bubble cloud blooming above the top-right badge */
 .milestone-tray {
   position: absolute;
-  bottom: calc(100% + 14px);
-  right: -6px;
-  z-index: 8;
-  width: min(326px, 100%);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: .36rem;
-  padding: .62rem .66rem;
-  border-radius: 22px;
-  background: rgba(244, 252, 251, 0.66);
-  backdrop-filter: blur(20px) saturate(1.28);
-  -webkit-backdrop-filter: blur(20px) saturate(1.28);
-  border: 1px solid rgba(255, 255, 255, 0.84);
-  box-shadow:
-    0 18px 46px rgba(16, 68, 80, 0.22),
-    0 1px 10px rgba(255, 255, 255, 0.55) inset;
-  opacity: 0;
-  transform: translateY(10px) scale(.92);
-  transform-origin: bottom right;
-  pointer-events: none;
-  transition: opacity .24s ease, transform .34s cubic-bezier(.2, 1.35, .32, 1);
+  left: 0;
+  top: calc(100% + 12px);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: min(320px, 100%);
+  max-height: 65svh;
+  overflow: auto;
+  border-radius: 24px;
+  padding: 12px;
+  gap: 6px;
+  background: var(--popup);
 }
+.m-bubble { background: #e4ffff18; border-radius: 28px; font-size: 13px; }
+.m-bubble.is-angel { color: var(--gold); }
+.m-bubble.is-666 { color: var(--coral); }
+.m-bubble.is-max { color: var(--foam); }
+.m-bubble:hover, .meow-badge:hover { background-color: #00383fec; }
 
-.milestone-tray.is-open {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  pointer-events: auto;
+/* Profile */
+.vessel {
+  position: relative;
+  width: fit-content;
+  align-self: center;
+  margin: 7svh 0 0 6vw;
+  padding: 12px 0;
 }
+.vessel > * { animation: surfaceIn .85s ease-out; }
 
-.m-bubble {
-  min-width: 34px;
-  height: 27px;
-  padding: 0 9px;
+h1 {
+  margin: 0 0 0 -.03em;
+  font: 500 min(10vw, 17.8svh)/.82 var(--serif);
+  letter-spacing: -.035em;
+}
+em { display: block; color: var(--gold); }
+.flourish { width: .86em; margin: 0 0 .025em .18em; overflow: visible; }
+.bio {
+  margin: 3svh 0 max(32px, 4svh);
+  font-size: clamp(17px, 1.47vw, 27px);
+  letter-spacing: .015em;
+  color: #fff7e2ed;
+}
+nav { margin-left: -.6em; gap: .65em; }
+nav > * { position: relative; width: max(44px, 3.2em); }
+nav svg { width: clamp(22px, 1.75vw, 30px); height: auto; }
+nav > *::after, .meow-pop, .toast {
+  background: var(--popup);
+  color: var(--cream);
   border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(180deg, #9ADADE 0%, #63BFC5 100%);
-  color: #FFFFFF;
-  font-family: var(--sans);
-  font-weight: 600;
-  font-size: .74rem;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  border: 1.5px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    0 4px 12px rgba(24, 98, 108, 0.22),
-    0 1px 0 rgba(255, 255, 255, 0.45) inset;
-  cursor: pointer;
-  appearance: none;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--m-tint, var(--gold)) 40%, transparent),
+              0 6px 18px #00181e40;
+}
+nav > *::after {
+  content: attr(aria-label);
+  text-transform: lowercase;
+  position: absolute;
+  bottom: 100%;
+  font-size: 12px;
+  white-space: nowrap;
+  padding: 5px 10px;
+  pointer-events: none;
   opacity: 0;
-  transform: translateY(6px) scale(.72);
-  transition:
-    opacity .22s ease,
-    transform .32s cubic-bezier(.2, 1.5, .32, 1),
-    box-shadow .2s ease;
-  transition-delay: calc(var(--bi, 0) * 14ms);
+}
+nav > [data-copy-email]::after { content: attr(data-copy-email); }
+nav > :focus-visible::after { opacity: 1; }
+@media (hover: hover) {
+  nav > :hover { transform: translateY(-3px); }
+  nav:has(> :hover) > :not(:hover)::after { opacity: 0; }
+  nav > :hover::after { opacity: 1; }
 }
 
-.milestone-tray.is-open .m-bubble {
-  opacity: 1;
-  transform: translateY(0) scale(1);
+/* Selectable fallback when scripting or clipboard access is unavailable. */
+.email {
+  border: none;
+  background: #002830;
+  color: var(--cream);
+  text-align: center;
+  font: inherit;
+  padding: .4em;
 }
+nav:has(+ .email:not([hidden])) > *::after { display: none; }
 
-.m-bubble.is-angel {
-  background: linear-gradient(180deg, #f9f0c8 0%, #85CED1 100%);
-  color: var(--ink);
+footer { justify-content: space-between; text-shadow: 0 1px 6px #001c23; }
+.location { gap: .55em; }
+.location a {
+  text-decoration: underline;
+  text-decoration-color: #fff7e266;
+  text-underline-offset: .25em;
 }
-
-.m-bubble.is-666 {
-  background: linear-gradient(180deg, #f3c6cc 0%, #d48994 100%);
-  color: #FFFFFF;
-}
-
-.milestone-tray.is-open .m-bubble:hover,
-.milestone-tray.is-open .m-bubble:focus-visible {
-  transition-delay: 0ms;
-  transform: translateY(-2px) scale(1.1);
-  box-shadow:
-    0 8px 18px rgba(24, 98, 108, 0.32),
-    0 0 14px rgba(133, 206, 209, 0.65);
-}
+.location a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.agent .solid { color: var(--foam); }
+.cat, .sound, .vessel, footer, .meows { transition: opacity .45s; }
+.quiet :is(.cat, .sound, .vessel, footer, .meows), .quiet .world::after { opacity: 0; pointer-events: none; }
+.quiet .view:not(:hover, :focus-visible) { opacity: .48; }
 
 @keyframes badgeBump {
   0%   { transform: scale(.86); }
@@ -510,12 +336,7 @@ body {
 }
 
 /* 42: cosmic golden-aqua breath */
-.vessel.fx-42 {
-  box-shadow:
-    0 24px 64px var(--glass-shadow),
-    0 0 65px rgba(247, 238, 202, 0.72),
-    0 2px 14px rgba(255, 255, 255, 0.65) inset;
-}
+.vessel.fx-42 h1 { text-shadow: 0 0 40px #ffdc8599; }
 
 /* 69: cheeky badge flip */
 .meow-badge.fx-69 {
@@ -563,137 +384,29 @@ body {
 }
 
 @keyframes fxAngel {
-  0%, 100% {
-    transform: translateY(0);
-    box-shadow:
-      0 24px 64px var(--glass-shadow),
-      0 2px 14px rgba(255, 255, 255, 0.45) inset,
-      0 -1px 0 rgba(84, 142, 156, 0.14) inset;
-  }
-  42% {
-    transform: translateY(-7px);
-    box-shadow:
-      0 30px 72px rgba(18, 86, 98, 0.24),
-      0 0 64px rgba(255, 250, 224, 0.85),
-      0 0 28px rgba(133, 206, 209, 0.65),
-      0 2px 18px rgba(255, 255, 255, 0.85) inset;
-  }
+  45% { transform: translateY(-7px); filter: drop-shadow(0 0 18px #ffefb677); }
 }
 
 .meow-badge.fx-angel {
-  background: linear-gradient(180deg, #fff6cf 0%, #85CED1 100%);
+  background: var(--gold);
   color: var(--ink);
-  box-shadow: 0 0 22px rgba(255, 248, 212, 0.95), 0 4px 14px rgba(24, 98, 108, 0.28);
+  text-shadow: none;
+  box-shadow: 0 0 18px #ffce8777;
 }
 
 .meow-pop.is-special {
-  font-weight: 400;
+  color: var(--m-tint);
   padding: .52rem 1.05rem;
   font-size: .84rem;
-  box-shadow:
-    0 14px 34px rgba(18, 74, 86, 0.22),
-    0 0 22px rgba(255, 255, 255, 0.65),
-    0 1px 0 rgba(255, 255, 255, 0.95) inset;
 }
 
-.bio a,
-.bio button {
-  color: var(--ink);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(12, 54, 64, 0.28);
-  padding-bottom: 1px;
-  background: none;
-  border-top: 0;
-  border-left: 0;
-  border-right: 0;
-  font: inherit;
-  cursor: pointer;
-  padding-left: 0;
-  padding-right: 0;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: border-color .2s ease, opacity .2s ease;
+.meow-pop .bits {
+  display: block;
+  margin-top: .2em;
+  color: var(--cream);
+  letter-spacing: .08em;
+  white-space: pre;
 }
-
-#meow {
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.bio a:hover,
-.bio button:hover {
-  border-bottom-color: var(--ink);
-}
-
-.bio .dot {
-  opacity: .4;
-  margin: 0 .28rem;
-}
-
-.bio .phrase {
-  white-space: nowrap;
-}
-
-/* --- Sun-Washed Pastel Sea-Glass Pebbles --------------------------- */
-
-.links {
-  margin-top: .42rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .44rem;
-}
-
-.links-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: .4rem;
-}
-
-.pebble {
-  --tint: var(--p-aqua);
-  display: inline-flex;
-  align-items: center;
-  gap: .32rem;
-  padding: .42rem .72rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--tint) 76%, rgba(255, 255, 255, 0.7));
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: .78rem;
-  line-height: 1;
-  text-decoration: none;
-  cursor: pointer;
-  appearance: none;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  box-shadow:
-    0 2px 8px rgba(18, 74, 86, 0.08),
-    0 1px 0 rgba(255, 255, 255, 0.85) inset;
-  transition:
-    transform .28s cubic-bezier(.2, 1.35, .35, 1),
-    background-color .22s ease,
-    box-shadow .26s ease;
-}
-
-.pebble:hover,
-.pebble:focus-visible {
-  background: var(--tint);
-  transform: translateY(-2px);
-  box-shadow:
-    0 8px 20px rgba(18, 74, 86, 0.14),
-    0 1px 0 rgba(255, 255, 255, 0.95) inset;
-}
-
-.pebble.p-aqua     { --tint: var(--p-aqua); }
-.pebble.p-seafoam  { --tint: var(--p-seafoam); }
-.pebble.p-peach    { --tint: var(--p-peach); }
-.pebble.p-sun      { --tint: var(--p-sun); }
-.pebble.p-lavender { --tint: var(--p-lavender); }
-.pebble.p-petal    { --tint: var(--p-petal); }
 
 /* --- Floating Meow Water Whispers ---------------------------------- */
 
@@ -710,19 +423,12 @@ body {
   left: 0;
   top: 0;
   padding: .46rem .92rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--m-tint, var(--p-aqua)) 74%, rgba(255, 255, 255, 0.78));
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  border: 1px solid rgba(255, 255, 255, 0.88);
-  color: var(--ink);
-  box-shadow:
-    0 10px 28px rgba(18, 74, 86, 0.16),
-    0 1px 0 rgba(255, 255, 255, 0.9) inset;
   font-family: var(--mono);
   font-size: .78rem;
   letter-spacing: .02em;
-  white-space: nowrap;
+  max-width: 94vw;
+  text-align: center;
+  width: max-content;
   transform: translate(-50%, -50%) rotate(var(--m-rot, 0deg));
   animation: meowFloat var(--m-dur, 2400ms) cubic-bezier(.2, .8, .3, 1) forwards;
   will-change: transform, opacity;
@@ -756,36 +462,26 @@ body {
 .toast {
   position: fixed;
   left: 50%;
-  top: 1.4rem;
+  top: max(4.5rem, 11svh);
+  width: max-content;
   z-index: 20;
   padding: .5rem 1rem;
-  border-radius: 999px;
-  background: rgba(248, 252, 251, 0.84);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  color: var(--ink);
-  box-shadow: 0 10px 28px rgba(18, 74, 86, 0.16);
+  color: var(--gold);
   font-family: var(--mono);
   font-size: .78rem;
   letter-spacing: .02em;
   pointer-events: none;
   opacity: 0;
   transform: translate(-50%, -10px) scale(.96);
-  transition: opacity .25s ease, transform .3s cubic-bezier(.2, 1.3, .35, 1);
 }
 
 .toast.show {
+  transition: opacity .25s ease, transform .3s cubic-bezier(.2, 1.3, .35, 1);
   opacity: 1;
   transform: translate(-50%, 0) scale(1);
 }
 
 /* --- Motion -------------------------------------------------------- */
-
-@keyframes waterBreath {
-  from { transform: scale(1.02) translateY(0px); }
-  to   { transform: scale(1.06) translateY(-10px); }
-}
 
 @keyframes surfaceIn {
   from { opacity: 0; transform: translateY(22px) scale(.98); }
@@ -800,127 +496,89 @@ body {
   100% { opacity: 0;   transform: translate(-50%, -50%) scale(.1)  rotate(34deg); }
 }
 
-/* --- Time-of-day pond light ---------------------------------------
-   <html data-tod="morning|day|dusk|night"> is set by a tiny inline script
-   in <head> from the visitor's local hour. "day" is the baseline above and
-   overrides nothing. Everything else is just these few variables plus a
-   soft wash laid over the water; text colours stay dark on pale glass so
-   contrast never drops below the daytime look. */
 
-:root {
-  --tod-tint: transparent;
+@media (min-aspect-ratio: 2/1) {
+  .scene { top: 46%; transform: translate(-50%, -46%); }
 }
 
-.world::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-color: var(--tod-tint);
-  transition: background-color 2.4s ease;
+@media (max-aspect-ratio: 7/5) {
+  .scene { left: 58%; transform: translate(-58%, -34%) scale(1.02); }
+  .vessel { margin-left: 2vw; }
+  .world::after { background: linear-gradient(90deg,#001b21bb,transparent 58%), linear-gradient(transparent 75%,#00161ada), var(--tint); }
 }
 
-.vessel {
-  transition: background-color 2.4s ease, border-color 2.4s ease;
-}
-
-/* morning: cool, crisp dew light */
-:root[data-tod="morning"] {
-  --tod-tint: rgba(214, 238, 255, 0.17);
-  --glass: rgba(240, 250, 255, 0.5);
-  --glass-edge: rgba(255, 255, 255, 0.8);
-  --glass-shadow: rgba(18, 74, 96, 0.19);
-}
-
-/* dusk: warm golden hour over the water and glass */
-:root[data-tod="dusk"] {
-  --tod-tint: rgba(255, 176, 96, 0.2);
-  --glass: rgba(255, 245, 232, 0.5);
-  --glass-edge: rgba(255, 244, 226, 0.8);
-  --glass-shadow: rgba(92, 58, 34, 0.22);
-}
-
-/* night: calm moonlit teal. The glass turns paler and denser so the dark
-   ink stays at least as legible as it is in daylight. */
-:root[data-tod="night"] {
-  --tod-tint: rgba(10, 48, 74, 0.36);
-  --glass: rgba(226, 242, 245, 0.72);
-  --glass-edge: rgba(226, 246, 250, 0.7);
-  --glass-shadow: rgba(4, 24, 36, 0.38);
-  --ink-whisper: #32636f;
-}
-
-/* --- Responsive: preserve full Art Nouveau canopy on tall phones --- */
-
-@media (max-width: 760px) {
-  .world {
-    inset: 0 0 auto 0;
-    width: 100%;
-    height: 100lvh;
-    background: linear-gradient(to bottom, #b3cec5 0%, #83c2c4 22%, var(--depth-mid) 56%, var(--depth-deep) 100%);
-    transform: none;
+@media (max-aspect-ratio: 1/1) {
+  .scene {
+    top: 0;
+    left: 50%;
+    width: max(100%, 46.16vh);
+    aspect-ratio: 852 / 1846;
+    transform: translateX(-50%);
   }
-
-  /* Feather both the very top (where iOS 26 Safari status bar meets fixed y=0)
-     and the bottom so the Art Nouveau water canopy melts seamlessly into the
-     sunlit top tint and deeper lagoon tones behind the bottom Safari toolbar. */
-  .world-art {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    object-position: center top;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 66%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 66%, transparent 100%);
-    animation: none;
-  }
-
-  .world-wash {
-    background: linear-gradient(
-      to bottom,
-      transparent 0%,
-      transparent 52%,
-      rgba(84, 142, 156, 0.45) 84%,
-      var(--depth-deep) 100%
-    );
-  }
-
-  .stage {
-    min-height: 100dvh;
-    padding: 1.15rem;
-    padding-top: calc(env(safe-area-inset-top, 0px) + min(52vw, 224px));
-    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 2.25rem);
-    justify-content: flex-start;
-  }
-
-  .vessel {
-    border-radius: 26px;
-    padding: 1.5rem 1.15rem 1.4rem;
-    gap: 1.05rem;
-  }
-
-  .milestone-tray {
-    right: 0;
-    width: 100%;
-    justify-content: center;
-  }
+  #sunlight { height: 40%; }
+  .glint { left: 58%; top: 22%; width: 3.5%; }
+  .world::after { background: linear-gradient(#001b2377, transparent 16%, transparent 64%,#00161a55), var(--tint); }
+  body { padding-top: max(2.2svh, env(safe-area-inset-top)); padding-bottom: max(1.6svh, env(safe-area-inset-bottom)); }
+  .vessel { justify-self: center; text-align: center; margin: 36svh 0 0; }
+  h1 { font-size: min(16vw, 9.5svh); line-height: 1; }
+  em { display: inline; }
+  .flourish { display: none; }
+  .bio { margin: 1.2svh 0 max(32px, 3.5svh); }
+  nav { justify-content: center; margin-left: 0; gap: clamp(0px, 10vw - 28px, .65em); }
+  nav > :last-child::after { right: 0; }
 }
 
-/* --- Reduced Motion ------------------------------------------------ */
+@media (min-aspect-ratio: 1/2) and (max-aspect-ratio: 1/1) {
+  .scene { width: 100%; }
+  .vessel { margin-top: min(74vw, 48svh); }
+}
+
+@media (min-aspect-ratio: 2/3) and (max-aspect-ratio: 1/1) {
+  .scene { width: 68svh; mask-image: linear-gradient(90deg,transparent,black 15%,black 85%,transparent); }
+  .vessel { margin-top: 49svh; }
+}
+
+@media (max-width: 650px) {
+  body { font-size: 13px; }
+  header { gap: 8px; }
+  .sound { padding: 0 12px; }
+  .cat { text-shadow: 0 1px 3px #00181e, 0 0 7px #00181e; }
+  footer { font-size: clamp(11px, 3.1vw, 13px); }
+  .agent, .location { gap: .36em; }
+  .agent .solid { width: 18px; }
+}
+
+@media (max-width: 370px) {
+  :root { --edge: 14px; }
+  .agent .solid { display: none; }
+  .sound { gap: 5px; padding: 0 10px; }
+  .meow-pop.is-special { padding-inline: .5rem; font-size: .77rem; }
+}
+
+@media (max-height: 700px) and (orientation: portrait) {
+  .vessel { margin-top: min(74vw, 43svh); padding-block: 4px; }
+  .bio { margin-top: 4px; font-size: 15px; }
+}
+
+@media (max-height: 560px) and (aspect-ratio > 1/1) {
+  body { font-size: 12px; padding-block: 4px; }
+  .vessel { margin: 1vh 0 0 3vw; padding: 4px 0; }
+  h1 { font-size: min(9vw, 15vh); }
+  .bio { margin-top: 2vh; font-size: 15px; }
+  nav { gap: clamp(0px, 5vw - 29px, .25em); }
+  nav svg { width: 19px; }
+}
+
+@media (max-height: 600px) and (orientation: portrait) {
+  .vessel { margin-top: 40svh; }
+  .scene { width: 58svh; }
+}
+@media (max-height: 500px) and (orientation: portrait) {
+  .vessel { margin-top: 35svh; }
+  .scene { width: 54svh; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .world-art,
-  .stage,
-  .vessel {
-    animation: none;
-  }
-  .world,
-  .portrait,
-  .pebble,
-  .stage {
-    transition: none;
-  }
-  .world::after,
-  .vessel {
-    transition: none;
-  }
+  #sunlight { display: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
