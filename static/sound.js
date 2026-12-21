@@ -1,9 +1,51 @@
-// The pond stays silent until the first tap on relax.
+// A little lullaby for the pond. Nothing plays until the first tap on relax.
 (() => {
   const button = document.querySelector('.sound');
   if (!window.AudioContext) return;
 
-  let context, output, reflections, timer, enabled = false;
+  // Six eighth notes per bar. The left hand rolls a chord under the melody.
+  // Pairs in the right hand give the onset in eighth notes and the pitch.
+  const eighth = .58;
+  const score = [
+    ['D3 A3 F#4',  0,'A4', 1.5,'D5', 2.5,'E5', 3,'F#5'],
+    ['C#3 A3 E4',  0,'E5', 1.5,'C#5', 3,'A4'],
+    ['B2 F#3 D4',  .5,'F#4', 2,'A4', 3,'B4', 4,'D5'],
+    ['G2 D3 B3',   0,'B4', 2,'A4'],
+
+    ['F#2 A3 D4',  0,'A4', 1.5,'D5', 2.5,'E5', 3,'F#5'],
+    ['E3 A3 C#4',  0,'E5', 2,'A5', 3.5,'F#5', 4.5,'E5'],
+    ['G2 D3 B3',   0,'D5', 2,'A4', 3.5,'B4'],
+    ['A2 E3 D4',   0,'A4', 4.5,'F#4'],
+
+    ['E3 B3 D4',   0,'G4', 1,'B4', 3,'D5'],
+    ['B2 F#3 A3',  0,'F#5', 1.5,'E5', 2,'D5', 3.5,'B4'],
+    ['G2 D3 B3',   0,'A4', 2,'B4', 3,'A4', 4,'F#4'],
+    ['F#2 A3 D4',  0,'E4', 1.5,'F#4', 3,'A4'],
+
+    ['E3 B3 G4',   1,'B4', 2,'D5', 3,'E5'],
+    ['F#2 C#3 A3', 0,'C#5', 2,'A4', 3,'F#4'],
+    ['G2 D3 B3',   .5,'F#4', 2,'A4', 3.5,'B4', 5,'D5'],
+    ['A2 E3 A3',   0,'E5', 2,'D5', 3,'C#5'],
+
+    ['D3 A3 F#4',  0,'A4', 1.5,'D5', 2.5,'E5', 3,'F#5'],
+    ['C#3 A3 E4',  0,'E5', 2,'C#5', 3,'A4', 5,'B4'],
+    ['B2 F#3 D4',  0,'D5', 1.5,'F#5', 3,'A5'],
+    ['G2 D3 B3',   0,'F#5', 1,'E5', 3,'D5'],
+
+    ['E3 B3 G4',   0,'B4', 1.5,'A4', 3,'G4'],
+    ['A2 E3 C#4',  0,'E4', 2,'A4', 3,'C#5', 4.5,'E5'],
+    ['D3 A3 F#4',  0,'D5', 2,'A4', 3.5,'F#4'],
+    ['D3 A3 E4',   0,'D4']
+  ];
+
+  const steps = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  function frequency(note) {
+    const key = steps[note[0]] + (note.includes('#') ? 1 : 0);
+    return 440 * 2 ** ((key - 9) / 12 + Number(note.at(-1)) - 4);
+  }
+
+  let context, output, room, timer, enabled = false;
+  let bar = 0, nextBar = 0;
 
   function gain(level) {
     const node = context.createGain();
@@ -11,123 +53,114 @@
     return node;
   }
 
-  function filter(type, hz, q) {
-    const node = context.createBiquadFilter();
-    node.type = type;
-    node.frequency.value = hz;
-    node.Q.value = q;
-    return node;
-  }
-
-  function swell(param, period, depth) {
-    const wave = context.createOscillator();
-    wave.frequency.value = 1 / period;
-    wave.connect(gain(depth)).connect(param);
-    wave.start();
-  }
-
   function startPond() {
     context = new AudioContext();
     output = gain(0);
     output.connect(context.destination);
 
-    // Keep a shared center in the stereo field so the water stays full in mono.
-    const water = context.createBuffer(2, context.sampleRate * 11, context.sampleRate);
-    const left = water.getChannelData(0);
-    const right = water.getChannelData(1);
-    for (let i = 0; i < water.length; i++) {
-      const center = Math.random() - .5;
-      left[i] = center + Math.random() - .5;
-      right[i] = center + Math.random() - .5;
-    }
-    const source = context.createBufferSource();
-    source.buffer = water;
-    source.loop = true;
-    const current = source.connect(filter('highpass', 62, -5));
-    const surface = current.connect(filter('lowpass', 225, -2));
-    surface.connect(gain(.73)).connect(output);
-    swell(surface.frequency, 19, 39);
-    swell(surface.frequency, 31, 25);
-
-    // Let gentle resonances emerge from the water itself, without note attacks.
-    for (const [hz, period, level] of [[147, 23, 1.05], [220, 37, .88], [330, 29, .65]]) {
-      const band = current.connect(filter('bandpass', hz, 48));
-      const wash = gain(level);
-      band.connect(wash).connect(output);
-      swell(wash.gain, period, level * .8);
-      swell(band.frequency, period * .7, hz * .012);
-    }
-    source.start();
-
-    // A very slow open chord, swelling out of phase across the stereo field.
-    for (const [hz, period, level, pan] of [
-      [146.83, 27, .013, -.2], [220, 34, .015, .4],
-      [293.66, 21, .011, -.5], [329.63, 45, .006, .25],
-      [440, 39, .0035, -.3], [587.33, 25, .0025, .55]
+    // Reflections are delayed copies of the music. No continuous sound source.
+    room = gain(1);
+    for (const [seconds, level, pan] of [
+      [.053, .16, -.9], [.079, .16, .9], [.127, .12, -.6], [.183, .12, .6],
+      [eighth * .99, .15, .55], [eighth * 1.51, .11, -.65]
     ]) {
-      const voice = context.createOscillator();
-      const position = context.createStereoPanner();
-      const volume = gain(level);
-      position.pan.value = pan;
-      voice.frequency.value = hz;
-      swell(voice.detune, period / 3, 5);
-      swell(volume.gain, period, pan < 0 ? -level : level);
-      voice.connect(volume).connect(position).connect(output);
-      voice.start();
+      const echo = context.createDelay(1);
+      echo.delayTime.value = seconds;
+      const damp = context.createBiquadFilter();
+      damp.frequency.value = 1900;
+      damp.Q.value = -4;
+      const side = context.createStereoPanner();
+      side.pan.value = pan;
+      room.connect(echo).connect(damp);
+      damp.connect(gain(seconds < .2 ? .59 : .34)).connect(echo);
+      damp.connect(gain(level)).connect(side).connect(output);
     }
-
-    // A diffuse, dark tail for the little pockets of air.
-    const tail = context.createBuffer(2, context.sampleRate * 1.6, context.sampleRate);
-    for (let channel = 0; channel < 2; channel++) {
-      const data = tail.getChannelData(channel);
-      for (let i = 0; i < data.length; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.exp(-6 * i / data.length);
-      }
-    }
-    reflections = context.createConvolver();
-    reflections.buffer = tail;
-    reflections.connect(filter('lowpass', 900, -4)).connect(gain(2.4)).connect(output);
+    nextBar = context.currentTime + .08;
   }
 
-  function bubble(at, hz, level, pan) {
-    const air = context.createOscillator();
+  // A rounded attack followed by a freely ringing decay.
+  function ring(at, hz, level, attack, decay, destination, endHz = hz) {
+    const voice = context.createOscillator();
     const envelope = gain(0);
-    const position = context.createStereoPanner();
-    position.pan.value = pan;
-    air.frequency.setValueAtTime(hz, at);
-    air.frequency.exponentialRampToValueAtTime(hz * 1.26, at + .12);
-    envelope.gain.setTargetAtTime(level, at, .008);
-    envelope.gain.setTargetAtTime(0, at + .016, .029);
-    air.connect(envelope).connect(position);
-    position.connect(output);
-    position.connect(reflections);
-    air.start(at);
-    air.stop(at + .4);
+    voice.frequency.setValueAtTime(hz, at);
+    voice.frequency.exponentialRampToValueAtTime(endHz, at + attack + .08);
+    envelope.gain.setValueAtTime(0, at);
+    envelope.gain.linearRampToValueAtTime(level, at + attack);
+    envelope.gain.exponentialRampToValueAtTime(level * .2, at + attack + decay * .24);
+    envelope.gain.exponentialRampToValueAtTime(.00001, at + attack + decay);
+    voice.connect(envelope).connect(destination);
+    voice.start(at);
+    voice.stop(at + attack + decay);
   }
 
-  function drift() {
-    timer = setTimeout(() => {
-      const pan = Math.random() * 1.4 - .7;
-      const hz = 290 + Math.random() * 240;
-      const count = 2 + Math.floor(Math.random() * 4);
-      let at = context.currentTime;
-      for (let i = 0; i < count; i++) {
-        bubble(at, hz * (.75 + Math.random() * .65), .03 + Math.random() * .05, pan);
-        at += .065 + Math.random() * .24;
-      }
-      drift();
-    }, 3500 + Math.random() * 5200);
+  function place(pan) {
+    const side = context.createStereoPanner();
+    side.pan.value = pan;
+    side.connect(output);
+    side.connect(room);
+    return side;
+  }
+
+  function pluck(at, note, level, lead) {
+    const hz = frequency(note);
+    const side = place(lead ? .22 : -.3);
+    const attack = lead ? .016 : .052;
+    const decay = lead ? 4.9 : 6.6;
+    if (lead) level *= Math.min(1, (490 / hz) ** .65);
+    // The upper partials fade first, like a thumb lifting from a kalimba tine.
+    ring(at, hz * 1.003, level, attack, decay, side, hz);
+    ring(at, hz * 2.002, level * .32, attack, decay * .52, side);
+    ring(at, hz * 3.01, level * .135, attack, decay * .25, side);
+    if (lead) {
+      ring(at, hz * 5.34, level * .065, .005, .49, side);
+      ring(at + .023, hz * .998, level * .28, .12, decay, place(-.55));
+    }
+  }
+
+  function drop(at, hz, pan) {
+    const side = place(pan);
+    ring(at, hz, .034, .005, .25, side, hz * 1.55);
+    ring(at + .09, hz * 1.37, .015, .004, .15, side, hz * 1.83);
+    ring(at + .22, hz * .81, .009, .004, .21, side, hz * 1.15);
+  }
+
+  function playBar(at, index) {
+    const [chord, ...melody] = score[index];
+    const [bass, middle, high] = chord.split(' ');
+    pluck(at, bass, .115, false);
+    pluck(at + eighth * 1.03, middle, .066, false);
+    pluck(at + eighth * 2.06, high, .055, false);
+    if (index % 2 === 0) pluck(at + eighth * 4.52, middle, .043, false);
+    for (let i = 0; i < melody.length; i += 2) {
+      const beat = melody[i];
+      pluck(at + eighth * beat + .018, melody[i + 1], beat % 3 === 0 ? .115 : .085, true);
+    }
+    if (index % 2 === 1) {
+      drop(at + eighth * (4 + Math.random()), 370 + Math.random() * 280, Math.random() * 1.4 - .7);
+    }
+  }
+
+  // Keep the phrase on the audio clock across pauses and tab switches.
+  function schedule() {
+    const now = context.currentTime;
+    if (nextBar < now) nextBar = now + .05;
+    if (nextBar - now < .5) {
+      playBar(nextBar, bar);
+      bar = (bar + 1) % score.length;
+      nextBar += 6 * eighth;
+    }
+    timer = setTimeout(schedule, (nextBar - now - .35) * 1000);
   }
 
   function play(active) {
     clearTimeout(timer);
     if (active) {
       context.resume();
-      drift();
+      schedule();
     } else {
       timer = setTimeout(() => context.suspend(), 500);
     }
-    output.gain.setTargetAtTime(active ? .37 : 0, context.currentTime, active ? 1 : .07);
+    output.gain.setTargetAtTime(active ? .37 : 0, context.currentTime, active ? .06 : .07);
   }
 
   button.hidden = false;
@@ -142,7 +175,7 @@
   });
   document.addEventListener('pointerdown', event => {
     if (enabled && !event.target.closest('a, .sound, .view')) {
-      bubble(context.currentTime, 310 + Math.random() * 130, .07, event.clientX / innerWidth - .5);
+      drop(context.currentTime, 310 + Math.random() * 130, event.clientX / innerWidth - .5);
     }
   });
 })();
