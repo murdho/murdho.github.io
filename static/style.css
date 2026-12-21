@@ -311,7 +311,6 @@ footer { justify-content: space-between; text-shadow: 0 1px 6px #001c23; }
   width: 2em;
   height: 2em;
   border-radius: 50%;
-  box-shadow: 0 0 0 1px var(--gold);
 }
 .cat, .sound, .vessel, footer, .meows { transition: opacity .45s; }
 .quiet :is(.cat, .sound, .vessel, footer, .meows), .quiet .world::after { opacity: 0; pointer-events: none; }

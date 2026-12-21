@@ -22,7 +22,7 @@
     dropRipple(e.clientX, e.clientY, 1);
     try {
       await navigator.clipboard.writeText(email.value);
-      whisper('copied it');
+      whisper('copied ' + email.value);
     } catch {
       // The browser may block clipboard access or lack the API altogether.
       email.hidden = false;
