@@ -307,7 +307,12 @@ footer { justify-content: space-between; text-shadow: 0 1px 6px #001c23; }
   text-underline-offset: .25em;
 }
 .location a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
-.agent .solid { color: var(--foam); }
+.agent img {
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--gold);
+}
 .cat, .sound, .vessel, footer, .meows { transition: opacity .45s; }
 .quiet :is(.cat, .sound, .vessel, footer, .meows), .quiet .world::after { opacity: 0; pointer-events: none; }
 .quiet .view:not(:hover, :focus-visible) { opacity: .48; }
@@ -545,12 +550,10 @@ footer { justify-content: space-between; text-shadow: 0 1px 6px #001c23; }
   .cat { text-shadow: 0 1px 3px #00181e, 0 0 7px #00181e; }
   footer { font-size: clamp(11px, 3.1vw, 13px); }
   .agent, .location { gap: .36em; }
-  .agent .solid { width: 18px; }
 }
 
 @media (max-width: 370px) {
   :root { --edge: 14px; }
-  .agent .solid { display: none; }
   .sound { gap: 5px; padding: 0 10px; }
   .meow-pop.is-special { padding-inline: .5rem; font-size: .77rem; }
 }
