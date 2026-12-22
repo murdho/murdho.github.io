@@ -33,24 +33,6 @@
   });
   email.addEventListener('blur', function () { email.hidden = true; });
 
-  var view = document.querySelector('.view');
-  var quiet = false;
-  function showPondOnly(hide) {
-    quiet = hide;
-    toastEl.classList.remove('show');
-    document.body.classList.toggle('quiet', quiet);
-    view.setAttribute('aria-pressed', String(quiet));
-    view.setAttribute('aria-label', quiet ? 'Show profile' : 'Hide text and enjoy the pond');
-    document.querySelectorAll('.cat, .sound, main, footer').forEach(function (el) {
-      el.inert = quiet;
-    });
-  }
-  view.hidden = false;
-  view.addEventListener('click', function () { showPondOnly(!quiet); });
-  addEventListener('keydown', function (e) {
-    if (quiet && e.key === 'Escape') showPondOnly(false);
-  });
-
   document.querySelector('.cat').hidden = false;
   var meowBtn = document.getElementById('meow');
   var meowBadge = document.getElementById('meow-badge');
@@ -73,15 +55,14 @@
       clearTimeout(ambientTimer);
       ambientTimer = setTimeout(function () {
         ambientTimer = null;
-        if (!document.hidden && !trayOpen && !quiet) countMeow();
+        if (!document.hidden && !trayOpen) countMeow();
         if (!ambientTimer) resetAmbient();
       }, typeof delay === 'number' ? delay : (6200 + Math.random() * 4000));
     }
 
     function pickSpot() {
       // Sample the whole pond. Leave room for the upward drift of each note.
-      var blocked = Array.from(document.querySelectorAll('header > *'),
-        function (el) { return el.getBoundingClientRect(); });
+      var blocked = [];
       // The footer labels sit in the middle of larger touch targets.
       document.querySelectorAll('footer > *').forEach(function (el) {
         var r = el.getBoundingClientRect();
@@ -131,7 +112,7 @@
     }
 
     function spawnMeow(custom) {
-      if (quiet || trayOpen) return;
+      if (trayOpen) return;
       var opts = custom || {};
       var text = opts.text;
       if (!text) {
