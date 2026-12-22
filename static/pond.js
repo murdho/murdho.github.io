@@ -523,6 +523,52 @@
     brush.fillStyle = edge;
     brush.fillRect(0, 0, 96, 256);
 
+    // Trace the painted caustics with quadratic arcs in the wide artwork's
+    // coordinates. Only light moves along these paths, never the portrait.
+    var highlights = [
+      // Forehead
+      [1080, 382, 1104, 364, 1131, 361],
+      [1131, 361, 1160, 355, 1176, 327],
+      [1176, 327, 1187, 296, 1220, 275],
+      [1176, 327, 1206, 325, 1222, 318],
+      [1220, 275, 1214, 300, 1222, 318],
+      [1220, 275, 1242, 281, 1253, 283],
+      [1253, 283, 1268, 294, 1273, 311],
+      [1273, 311, 1254, 331, 1240, 335],
+      [1222, 318, 1228, 331, 1240, 335],
+      [1240, 335, 1211, 342, 1200, 379],
+      [1200, 379, 1180, 384, 1164, 400],
+      [1200, 379, 1216, 390, 1235, 394],
+      // Cheek, below and outside the eye
+      [1276, 474, 1285, 479, 1301, 480],
+      [1301, 480, 1316, 460, 1323, 447],
+      [1323, 447, 1337, 447, 1351, 436],
+      [1301, 480, 1318, 493, 1317, 527],
+      [1317, 527, 1333, 507, 1361, 493]
+    ];
+    var glows = [];
+    highlights.forEach(function (arc) {
+      var n = Math.ceil(Math.hypot(arc[4] - arc[0], arc[5] - arc[1]) / 2);
+      for (var i = 0; i < n; i++) {
+        var t = (i + .5) / n, u = 1 - t;
+        var x = u*u*arc[0] + 2*u*t*arc[2] + t*t*arc[4];
+        var y = u*u*arc[1] + 2*u*t*arc[3] + t*t*arc[5];
+        glows.push({ x: x, y: y, phase: x * .027 + y * .016, cross: y * .046 - x * .033 });
+      }
+    });
+
+    // A small hot center and a warm, much softer halo blend at the crossings.
+    var spot = document.createElement('canvas');
+    spot.width = spot.height = 32;
+    var glow = spot.getContext('2d');
+    var halo = glow.createRadialGradient(16, 16, 0, 16, 16, 16);
+    halo.addColorStop(0, '#fffacb');
+    halo.addColorStop(.14, '#ffe887a0');
+    halo.addColorStop(.35, '#ffb84036');
+    halo.addColorStop(1, '#ff961a00');
+    glow.fillStyle = halo;
+    glow.fillRect(0, 0, 32, 32);
+
     // Normalized points on the sunlit crests and the gaps between the koi.
     var wide = {
       crests: [[.35,.043],[.398,.11],[.44,.061],[.47,.15],[.505,.045],
@@ -546,6 +592,28 @@
     }
     resizeLight();
     portrait.addEventListener('change', resizeLight);
+
+    function faceLight(seconds) {
+      light.save();
+      light.scale(width / (layout === tall ? 852 : 1672), height / (layout === tall ? 1846 : 941));
+      if (layout === tall) {
+        // The mobile painting frames the same face at a different scale.
+        light.translate(475, 276);
+        light.scale(.865, .865);
+        light.translate(-1220, -275);
+      }
+      for (var i = 0; i < glows.length; i++) {
+        var point = glows[i];
+        var wave = Math.sin(seconds * 1.15 + point.phase);
+        var swell = Math.sin(seconds * .57 + point.cross);
+        var focus = .5 + .3 * Math.sin(seconds * 2.2 + point.cross + wave) + .2 * wave;
+        var x = point.x + 5 * wave + 3 * swell;
+        var y = point.y + 4 * swell - 3 * wave;
+        light.globalAlpha = .018 + .22 * focus * focus;
+        light.drawImage(spot, x - 11, y - 11, 22, 22);
+      }
+      light.restore();
+    }
 
     return function (seconds) {
       light.clearRect(0, 0, width, canvas.height);
@@ -576,6 +644,8 @@
         light.arc(x, y, 1 + flash * 1.6, 0, Math.PI * 2);
         light.fill();
       });
+
+      faceLight(seconds);
 
       // Small groups rise at slightly different speeds and drift with the current.
       layout.trails.forEach(function (start, i) {
