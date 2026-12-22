@@ -217,7 +217,7 @@
     }
 
     // Show the carry moving from the least significant bit to the left.
-    function bitDisplay(wrapped) {
+    function bitDisplay(wrapped, x, y) {
       var bits = document.createElement('span');
       bits.className = 'bits';
       function draw(zeros) {
@@ -225,10 +225,20 @@
         bits.textContent = binary.match(/.{4}/g).join(' ');
       }
       draw(wrapped && REDUCED ? 16 : 0);
-      if (wrapped && !REDUCED) {
-        for (let i = 1; i <= 16; i++) {
-          followUp(function () { draw(i); }, 300 + i * 55);
+      if (wrapped) {
+        // The same timers drive the digits and the notes, so opening the tray cancels both.
+        var start = 350;
+        var step = 75;
+        for (let i = 0; i < 16; i++) {
+          followUp(function () {
+            if (!REDUCED) draw(i + 1);
+            bits.dispatchEvent(new CustomEvent('meow:carry', { bubbles: true, detail: i }));
+          }, start + i * step);
         }
+        followUp(function () {
+          dropRipple(x, y, 2);
+          bits.dispatchEvent(new Event('meow:pop', { bubbles: true }));
+        }, start + 16 * step + 45);
       }
       return bits;
     }
@@ -246,11 +256,10 @@
         var wrapped = count === 0;
         spawnMeow({
           text: wrapped ? 'overflow! 65535 + 1 = 0' : '65535 · uint16 max',
-          bits: bitDisplay(wrapped), x: cx, y: aboveY, rot: 0,
+          bits: bitDisplay(wrapped, cx, aboveY), x: cx, y: aboveY, rot: 0,
           tint: wrapped ? 'var(--foam)' : 'var(--gold)',
           special: true, dur: 4200, ripple: 1.8, bubbles: 16
         });
-        if (wrapped) followUp(function () { dropRipple(cx, aboveY, 2); }, 1180);
         return true;
       }
 

@@ -1,4 +1,4 @@
-// Only deliberate meows make a sound. The pond's automatic ones stay silent.
+// Only taps and the resulting 16-bit overflow make a sound.
 (() => {
   if (!window.AudioContext) return;
 
@@ -35,11 +35,11 @@
   }
 
   // A rounded attack followed by a freely ringing decay.
-  function ring(at, hz, level, attack, decay, destination, endHz = hz) {
+  function ring(at, hz, level, attack, decay, destination, endHz = hz, glide = .08) {
     const voice = context.createOscillator();
     const envelope = gain(0);
     voice.frequency.setValueAtTime(hz, at);
-    voice.frequency.exponentialRampToValueAtTime(endHz, at + attack + .08);
+    voice.frequency.exponentialRampToValueAtTime(endHz, at + attack + glide);
     envelope.gain.setValueAtTime(0, at);
     envelope.gain.linearRampToValueAtTime(level, at + attack);
     envelope.gain.exponentialRampToValueAtTime(level * .2, at + attack + decay * .24);
@@ -49,11 +49,12 @@
     voice.stop(at + attack + decay);
   }
 
-  function place(pan) {
+  function place(pan, reflection = 1) {
     const side = context.createStereoPanner();
     side.pan.value = pan;
     side.connect(output);
-    side.connect(room);
+    if (reflection === 1) side.connect(room);
+    else side.connect(gain(reflection)).connect(room);
     return side;
   }
 
@@ -70,8 +71,27 @@
     if (context.state !== 'running') context.resume();
     const pan = event.detail ? event.clientX / innerWidth - .5 : 0;
     drop(context.currentTime, 310 + Math.random() * 130, pan);
-    idleTimer = setTimeout(() => context.suspend(), 3000);
+    // Keep audio awake through the next automatic tick after choosing 65535.
+    const idleDelay = event.currentTarget.classList.contains('is-max') ? 9000 : 3000;
+    idleTimer = setTimeout(() => context.suspend(), idleDelay);
   }
+
+  document.addEventListener('meow:carry', event => {
+    if (document.hidden || context?.state !== 'running') return;
+    // Follow the carry right to left, climbing one octave with very short echoes.
+    const progress = event.detail / 15;
+    const hz = 340 * 2 ** progress;
+    const side = place(.35 - .7 * progress, .2);
+    ring(context.currentTime, hz, .42 - .1 * progress, .003, .095, side, hz * 1.38, .032);
+  });
+
+  document.addEventListener('meow:pop', () => {
+    if (document.hidden || context?.state !== 'running') return;
+    const at = context.currentTime;
+    const center = place(0);
+    ring(at, 560, .58, .003, .18, center, 1240, .04);
+    ring(at, 285, .36, .004, .14, center, 190, .05);
+  });
 
   document.querySelectorAll('#meow, .m-bubble').forEach(button => {
     button.addEventListener('click', playDrop);
