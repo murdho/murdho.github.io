@@ -59,9 +59,9 @@
 
   function drop(at, hz, pan) {
     const side = place(pan);
-    ring(at, hz, .034, .005, .25, side, hz * 1.55);
-    ring(at + .09, hz * 1.37, .015, .004, .15, side, hz * 1.83);
-    ring(at + .22, hz * .81, .009, .004, .21, side, hz * 1.15);
+    ring(at, hz, .68, .005, .25, side, hz * 1.55);
+    ring(at + .09, hz * 1.37, .30, .004, .15, side, hz * 1.83);
+    ring(at + .22, hz * .81, .18, .004, .21, side, hz * 1.15);
   }
 
   function playDrop(event) {
